@@ -1,0 +1,16 @@
+# Entorno virtual
+.venv/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Configuración privada
+.env
+.env.*
+!.env.example
+
+# Archivos locales y exportación generada
+.vscode/
+backups/
+dist/

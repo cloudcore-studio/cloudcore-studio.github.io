@@ -2,6 +2,8 @@
 
 Sitio del estudio independiente CloudCore: eventos de Minecraft, desarrollo de plugins, mecánicas y soporte técnico. Incluye servicios, equipo, galería y contacto por Discord.
 
+Dirección de publicación: [CloudCore](https://mqwtzzx.github.io/Page-CloudCore/). Repositorio: [mqwtzzx/Page-CloudCore](https://github.com/mqwtzzx/Page-CloudCore).
+
 ## Desarrollo local
 
 Requiere Python 3.10 o posterior. En PowerShell, desde la carpeta del proyecto:
@@ -29,8 +31,17 @@ Para generar y revisar la versión estática:
 
 Abre [la vista estática local](http://127.0.0.1:8000/). `dist/` es una carpeta generada y no se debe añadir al repositorio. Si contiene archivos ajenos a la exportación, el script se detiene para evitar publicarlos por accidente.
 
-En el repositorio de GitHub, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions**. El flujo `Publish CloudCore` exporta y publica la web al subir cambios a la rama predeterminada `main` o `master`. También puede ejecutarse desde **Actions → Publish CloudCore → Run workflow**. La dirección pública aparecerá al completar el despliegue.
+La fuente de Pages es **Deploy from a branch → gh-pages → / (root)**. Esa rama contiene únicamente la exportación pública. La rama principal conserva el código en `Pagina CloudCore/` y el historial previo del repositorio.
+
+Para publicar una actualización, instala GitHub CLI y autentica la cuenta con acceso al repositorio. Desde esta carpeta ejecuta:
+
+```powershell
+gh auth login
+.\.venv\Scripts\python.exe scripts/publish_pages.py
+```
+
+El script genera `dist/`, actualiza los archivos del proyecto en la rama principal y publica la exportación en `gh-pages`. Reutiliza imágenes idénticas, no hace pushes forzados y no sube nuevos respaldos, entornos virtuales ni configuración privada. No requiere un workflow personalizado. Cada publicación debe comprobarse en **Settings → Pages** o **Actions** hasta que termine el despliegue.
 
 Si en el futuro se añaden cuentas, formularios que almacenen datos u otras rutas dinámicas, esas funciones necesitarán un alojamiento que ejecute Flask; la exportación actual publica únicamente la página de presentación.
 
-Referencia: [GitHub Pages con flujos de trabajo personalizados](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Referencia: [Configurar la fuente de publicación de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

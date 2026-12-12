@@ -1,11 +1,11 @@
-# CloudCore — Hielo, código y Navidad, revisión 14
+# CloudCore — Hielo, código y Navidad, revisión 15
 
-Fecha: 11 de diciembre de 2026.
-Estado: implementado, documentado y comprobado en el servidor local.
+Fecha: 12 de diciembre de 2026.
+Estado: transiciones implementadas y comprobadas; cuenta GitHub autorizada y publicación en preparación.
 
-La revisión suaviza la apertura y el cierre de la experiencia del equipo, retira las etiquetas decorativas sobre los títulos y añade un hover discreto a los párrafos. Se conservan las tarjetas equilibradas, las skins ampliadas, las capas individuales de OptiFine, el lema, los tres servicios y el menú móvil.
+La revisión unifica las transiciones de Servicios, Equipo y Preguntas frecuentes. Conserva el contenido, los modelos, los efectos y el backend; añade una exportación estática y un flujo de publicación para GitHub Pages.
 
-Respaldos previos a esta revisión: `backups/index-cloudcore-v13.html` y `backups/DESIGN-cloudcore-v13.md`. La implementación vigente es `templates/index.html`, autocontenida en HTML, CSS y JavaScript. Los scripts de versiones anteriores en `backups/` son históricos.
+Respaldos previos a esta revisión: `backups/index-cloudcore-v14.html` y `backups/DESIGN-cloudcore-v14.md`. La implementación vigente es `templates/index.html`, autocontenida en HTML, CSS y JavaScript. Los scripts de versiones anteriores en `backups/` son históricos y no se publican.
 
 ## 1. Contenido público y posicionamiento
 
@@ -88,6 +88,10 @@ Los botones mantienen un brillo breve al pasar el mouse. Fotografías y texto pe
 
 Las tres filas desplegables conservan botones, `aria-expanded`, `aria-controls` y contenido fuera del foco cuando están cerradas. Puede existir una fila abierta o ninguna. Sin JavaScript, las fichas siguen disponibles. Se retira expresamente «Servidores listos para jugar», incluidos sus dos IDs internos, y se renumeran los servicios restantes del 01 al 03. El proceso de preparación de servidores permanece como parte del trabajo del estudio.
 
+Servicios usa el controlador compartido `createDisclosure()`: altura y opacidad de 120 a 320 ms con `cubic-bezier(.16,1,.3,1)`, igual que Equipo y FAQ. Sustituye la transición anterior de filas Grid y su temporizador fijo. El atributo `hidden` se aplica solo al terminar el cierre; `inert` y ARIA reflejan el estado solicitado desde el clic. Invertir el movimiento parte del cuadro pintado, y cambiar el ancho o las fuentes reajusta el destino sin imponer una altura permanente. El control seleccionado solo se vuelve a desplazar suavemente si acaba fuera de la pantalla; desplazarse o navegar manualmente cancela esa corrección.
+
+Las seis preguntas mantienen `<details>` y `<summary>` nativos y pueden abrirse independientemente. `.faq-panel` anima sin padding propio; `.faq-answer` conserva su separación inferior dentro de la altura medida. Las etiquetas ABRIR/CERRAR siguen el estado solicitado durante el cierre. Sin JavaScript o sin Web Animations, la FAQ conserva la interacción nativa; Servicios sigue siendo funcional con apertura inmediata si no hay soporte de animación. Movimiento reducido y pestaña oculta completan las transiciones sin animarlas.
+
 Los terminales con pseudocódigo se sustituyen por fichas de definición del encargo:
 
 | Servicio | Detalles tratados |
@@ -112,7 +116,7 @@ La escala se controla con `--skin-unit`, sin cambiar UV ni textura: 10,5 px en e
 
 Cada ficha muestra una bio breve. «Ver experiencia» abre un `<details>` nativo, cerrado inicialmente, que conserva los tres grupos íntegros con sus iconos y descripciones: Icelay — plugins y mecánicas, gameplay y construcción, comandos y moderación; Mqwtzz — comandos y moderación, plugins y construcción, gestión de eventos. El control tiene al menos 48 px de alto, admite teclado y cambia a «Ocultar experiencia» al abrirse. La información sigue disponible sin JavaScript.
 
-Con JavaScript y Web Animations disponibles, `setupTeamDetails()` anima la altura y opacidad de `.team-details-panel` entre 120 y 320 ms, según la distancia restante, con `cubic-bezier(.16,1,.3,1)`. Durante el cierre se mantiene el atributo nativo `open` hasta terminar la transición. Una pulsación que invierte el movimiento parte de la altura y opacidad actualmente pintadas; las finalizaciones antiguas no pueden sobrescribir el nuevo estado. Al terminar se retiran los estilos de altura para recuperar el tamaño intrínseco.
+Con JavaScript y Web Animations disponibles, `setupNativeDetails()` conecta Equipo y FAQ al controlador compartido `createDisclosure()`. Anima la altura y opacidad de `.team-details-panel` entre 120 y 320 ms, según la distancia restante, con `cubic-bezier(.16,1,.3,1)`. Durante el cierre se mantiene el atributo nativo `open` hasta terminar la transición. Una pulsación que invierte el movimiento parte de la altura y opacidad actualmente pintadas; las finalizaciones antiguas no pueden sobrescribir el nuevo estado. Al terminar se retiran los estilos de altura para recuperar el tamaño intrínseco.
 
 `ResizeObserver` observa el contenido interior, no el panel animado, y ajusta el destino si cambian el ancho o las fuentes. Las actualizaciones se agrupan en un único cuadro pendiente. `aria-expanded`, `aria-hidden` e `inert` reflejan el estado solicitado; teclado y clic comparten el mismo control nativo. Movimiento reducido o pestaña oculta completan la transición inmediatamente. Sin soporte de animación se conserva el desplegable nativo. El margen superior del desplegable es cero, de modo que su botón no salta cuando crece la otra tarjeta de la fila.
 
@@ -197,3 +201,18 @@ Validación específica de la revisión 14:
 - En vistas de 320 y 390 px no hay desbordamiento horizontal. El panel abierto adapta su altura al cambiar de ancho y vuelve a su tamaño intrínseco; cierre móvil y limpieza de estilos verificados. Se restauró el tamaño normal del navegador.
 - `backups/verify-team-details-v14.cjs` cubre inversión rápida, finalizaciones obsoletas, cambios de tamaño, reducción de movimiento, pestaña oculta, limpieza y alternativa nativa en un entorno aislado. Los tres scripts integrados pasan análisis de sintaxis.
 - Los 40 IDs únicos, destinos de enlaces, atributos dinámicos, etiquetas Jinja y contenido completo de experiencia se conservan respecto a la revisión 13. Los scripts de skins y partículas permanecen idénticos; `app.py` conserva su hash y Flask responde HTTP 200. Sin errores de JavaScript registrados en el navegador.
+
+Validación específica de la revisión 15:
+
+- Servicios: cambio entre filas, cierre por teclado y pulsaciones rápidas verificados en navegador. Los paneles terminan sin altura inline; el contenido coincide con su altura intrínseca.
+- FAQ: apertura, cierre con Enter, inversión rápida y respuestas completas verificadas en escritorio y vistas móviles de 320 y 390 px, sin desbordamiento horizontal ni errores de JavaScript. El viewport quedó restaurado.
+- `backups/verify-disclosures-v15.cjs` ejecuta las funciones de la plantilla actual y verifica FAQ con padding, experiencia del equipo, exclusividad de servicios, cierre de todos, inversión rápida, finalizaciones obsoletas, redimensionado, cancelación del ajuste de scroll, movimiento reducido, pestaña oculta y alternativas nativas.
+- Se conservan los 40 IDs, los atributos de backend, Jinja, los scripts de skins y partículas y el hash de `app.py`. Los tres scripts pasan análisis de sintaxis; Flask devuelve HTTP 200.
+
+## 11. Publicación con GitHub Pages
+
+`scripts/export_static.py` renderiza `/` mediante Flask y genera `dist/index.html` con rutas relativas para funcionar en la raíz o en un subdirectorio. Copia solo los once recursos utilizados, con sus bytes originales, y añade `.nojekyll`. La plantilla y el backend local no se modifican para alojarlos en Pages.
+
+El repositorio de destino es `mqwtzzx/Page-CloudCore`, que ya contenía el proyecto en `Pagina CloudCore/`. `scripts/publish_pages.py` conserva ese historial y actualiza la fuente en su ubicación existente; publica solo la exportación en una rama `gh-pages`. Pages usa esa rama y su raíz como fuente. El workflow personalizado preparado inicialmente queda archivado en `backups/pages-workflow-v15.yml`: la publicación desde rama utiliza los permisos de repositorio ya autorizados. README documenta el flujo y sus límites: Pages sirve archivos estáticos, no ejecuta Flask.
+
+`.gitignore` excluye `.venv`, `.env`, `.vscode`, `backups` y `dist` de nuevas incorporaciones locales. El publicador utiliza una lista explícita de archivos del proyecto y no modifica los archivos históricos subidos anteriormente por el usuario. La rama pública contiene únicamente HTML, imágenes y `.nojekyll`; no se reescribe el historial ni se fuerza una actualización de rama. La dirección prevista es `https://mqwtzzx.github.io/Page-CloudCore/` y debe verificarse tras el despliegue.
