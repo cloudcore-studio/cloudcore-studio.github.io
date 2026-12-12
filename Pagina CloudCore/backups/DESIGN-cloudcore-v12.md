@@ -1,0 +1,170 @@
+# CloudCore — Hielo, código y Navidad, revisión 12
+
+Fecha: 11 de diciembre de 2026.
+Estado: implementado, documentado y comprobado en el servidor local.
+
+La revisión incorpora el lema del estudio, amplía los perfiles con las capacidades confirmadas de cada owner y sustituye Menace por sus capas individuales de OptiFine. Conserva los tres servicios, el menú móvil, los efectos de hover y el diseño de hielo optimizado.
+
+Respaldos previos a esta revisión: `backups/index-cloudcore-v11.html`, `backups/DESIGN-cloudcore-v11.md` y `backups/team-sources-v11.json`. La implementación vigente es `templates/index.html`, autocontenida en HTML, CSS y JavaScript. Los scripts de versiones anteriores en `backups/` son históricos.
+
+## 1. Contenido público y posicionamiento
+
+CloudCore es un estudio independiente que crea eventos propios de Minecraft y colabora con otros estudios. Ofrece plugins, configuración de servidores, mecánicas y soporte técnico. El contacto se realiza directamente por Discord.
+
+Los formatos se presentan por separado: Permadeath, SMP, Survival y retos o eventos inspirados en Dedsafíos. Esa última referencia describe un formato; no acredita participación, afiliación ni un proyecto oficial. Ambos owners conocen plugins, comandos y moderación, y tienen nivel avanzado de construcción.
+
+Icelay es el owner principal, responsable de programación y diseño: desarrolla plugins completos a medida, mecánicas, pistas y recorridos de gameplay, dungeons y escenarios. Mqwtzz dirige logística, administración y comunicación, con experiencia en comandos, moderación, configuración y uso de plugins, construcción y procesos administrativos de eventos. No se le atribuye programación. No se inventan clientes, testimonios, métricas, precios, plazos ni acreditaciones.
+
+Lema de portada: «Construimos mundos para jugar juntos». El primer párrafo explica cómo el estudio combina plugins, comandos, construcción y organización para crear eventos. El segundo expresa la intención de reunir jugadores y equipos colaboradores. La misión y la visión quedan implícitas en estos textos, sin encabezados de esos nombres; el segundo tiene una línea lateral de hielo. Se mantiene un único H1.
+
+Se eliminan todos los marcadores de contenido pendiente, la ficha de intervención sin datos y las notas internas de validación. La FAQ ofrece respuestas concretas sobre compatibilidad, información necesaria, presupuesto, cobertura y cambios, sin compromisos comerciales no confirmados.
+
+Las capturas se presentan como «Archivo visual», no como casos de clientes ni como prueba de autoría de mapas. Los títulos describen las escenas.
+
+## 2. Color y legibilidad
+
+Las muestras originales permanecen en `:root`. Se aclara el texto secundario y se añaden acentos ligados al hielo y los matices del logo:
+
+| Variable | Color | Uso |
+| --- | --- | --- |
+| `--bg` | `#1B2A2F` | Fondo y texto sobre superficies claras |
+| `--surface` | `#0A3D45` | Superficie turquesa |
+| `--surface-raised` | `#243954` | Azul de paneles |
+| `--ink` | `#F2F5F4` | Lectura principal |
+| `--muted` | `#B1C9CB` | Lectura secundaria con mayor claridad |
+| `--sage` | `#8FB8B0` | Muestra original de salvia |
+| `--line` | `#365670` | Bordes y estructura |
+| `--accent-secondary` | `#7CBAC4` | Indicadores |
+| `--accent` | `#BAFCF7` | Acciones y foco |
+| `--teal` | `#005F66` | Atmósfera turquesa |
+| `--seafoam` | `#9ADEE0` | Hielo acuático |
+| `--steel` | `#6297A8` | Apoyo estructural |
+| `--blue` | `#4B758C` | Apoyo azul |
+| `--ice-blue` | `#B2D5FF` | Titulares, iconos y partículas |
+| `--lilac` | `#B5B4F1` | Detalles y brillos de hielo |
+| `--warm` | `#F3D5A0` | Detalle navideño cálido |
+
+El `theme-color` sigue siendo `#1B2A2F`. Los colores de imágenes, skins y capas originales no se alteran. Los acentos claros llevan texto oscuro; el texto de lectura conserva superficies oscuras detrás.
+
+## 3. Tipografía, iconos y composición
+
+Space Grotesk sustituye a Anton en titulares y marca, con pesos 500–700, caja natural, interlineados cómodos y tamaños fluidos. Inter se utiliza para lectura, navegación y acciones. JetBrains Mono queda reservado a índices, etiquetas y notas breves. Las fuentes se cargan desde Google Fonts con `display=swap` y alternativas del sistema.
+
+Se retiran el código de barras, las miras de registro y el marco técnico de líneas detrás de las skins. Los iconos SVG representan código, servidores, bloques, coordinación, equipo y archivo visual. Acompañan al texto, llevan `aria-hidden` y no reemplazan nombres accesibles.
+
+La navegación recibe un panel translúcido con estado activo y foco visibles. Los títulos dejan de depender de mayúsculas monumentales; el contenido usa vocabulario de Minecraft sin simular telemetría ni fragmentos de programación.
+
+Hasta 760 px, la cabecera se reduce a una fila de 68 px con la marca y el botón «Menú» / «Cerrar», de al menos 44 px de alto. El subtítulo de marca y la insignia estacional se ocultan en esa fila para dejar espacio; nieve y detalles navideños permanecen en la página. Las ocho secciones aparecen en dos columnas dentro de un panel de hielo con blur de 8 px. El panel se superpone a la portada sin desplazar las anclas: solo anima opacidad y traslación durante 180–280 ms. Su altura máxima permite desplazamiento interno en orientación horizontal.
+
+El botón utiliza `aria-expanded` y `aria-controls="primary-navigation"`. El menú conserva navegación semántica normal, sin roles de aplicación ni foco atrapado. Cerrado queda `inert` y fuera del árbol accesible; Escape cierra y devuelve el foco al botón. Elegir una sección cierra y enfoca su destino, conservando el ancla nativa y el desplazamiento suave. Tocar fuera o salir con Tab también cierra. Al pasar a escritorio se retiran los estados ocultos y el foco se mantiene en un control visible. Sin JavaScript los enlaces permanecen disponibles. `prefers-reduced-motion` elimina las transiciones.
+
+Con mouse o puntero fino, los botones crecen hasta 1,045 y los enlaces del menú hasta 1,035; el foco de teclado ofrece el mismo énfasis. Los títulos crecen hasta 1,025 cuando el puntero entra en su área cercana, con color de hielo y brillo sutil. En Servicios se amplía solo el nombre y se ilumina el borde de la fila, evitando recortar el botón. Se usa la propiedad `scale` independiente de las animaciones de entrada, sin listeners continuos ni cambios de layout. En pantallas táctiles no se activa hover; con movimiento reducido se conserva el resaltado sin ampliación.
+
+## 4. Orden de lectura y backend
+
+Orden de las secciones y navegación: Inicio, Servicios, Proceso, El estudio, Equipo, Galería, Preguntas y Contacto. «Galería» sigue apuntando a `#proyectos`; el equipo aparece antes de las seis capturas.
+
+Se conservan `#inicio`, `#servicios`, `#proceso`, `#estudio`, `#equipo`, `#proyectos`, `#preguntas`, `#contacto` y el salto a `#contenido`. El nuevo canvas decorativo usa `#ambient-snow`.
+
+`app.py`, la ruta `/`, las etiquetas Jinja, variables, bloques lógicos, atributos de formularios y rutas existentes deben permanecer intactos. Los seis `data-title` de galería se conservan. No se añaden endpoints ni bibliotecas JavaScript pesadas.
+
+El panel Score / Alcance continúa eliminado por petición previa del usuario. Esta revisión no lo sustituye por otra calculadora ni modifica las cuentas de Minecraft o Discord.
+
+## 5. Transparencia, desenfoque y Navidad
+
+La navegación, servicios, proceso, estudio, equipo, contacto y FAQ conservan fondos semitransparentes con bordes suaves. `--panel-blur` limita el desenfoque a 14 px en escritorio y 8 px por debajo de 700 px o con puntero táctil. En móvil, la superficie es ligeramente más opaca para conservar el contraste. Las fichas internas, marcos de fotografías y botones secundarios no repiten un filtro sobre el de su contenedor.
+
+La atmósfera de color se dibuja como un fondo radial estático. Sustituye las tres superficies animadas con blur de 100/60 px, preservando los matices sin desplazar grandes capas filtradas. Los halos del equipo también son estáticos y no usan filtros. La geometría 3D de las skins conserva `preserve-3d` y no recibe propiedades que aplanen sus caras.
+
+El tratamiento navideño es decorativo: insignia «Edición de Navidad», copo SVG, dorado suave y nieve fina. No anuncia un evento, una promoción ni una fecha comercial. El logo conserva la nube y el hielo existentes.
+
+Los botones mantienen un brillo breve al pasar el mouse. Fotografías y texto permanecen nítidos. El fondo de la vista ampliada usa blur de 10 px en escritorio y 6 px en móvil, sin aplicarlo a la imagen.
+
+## 6. Servicios y proceso
+
+Las tres filas desplegables conservan botones, `aria-expanded`, `aria-controls` y contenido fuera del foco cuando están cerradas. Puede existir una fila abierta o ninguna. Sin JavaScript, las fichas siguen disponibles. Se retira expresamente «Servidores listos para jugar», incluidos sus dos IDs internos, y se renumeran los servicios restantes del 01 al 03. El proceso de preparación de servidores permanece como parte del trabajo del estudio.
+
+Los terminales con pseudocódigo se sustituyen por fichas de definición del encargo:
+
+| Servicio | Detalles tratados |
+| --- | --- |
+| Plugins | Funciones, integración, ajustes y entrega |
+| Mecánicas y comandos | Partida, reglas, control y pruebas |
+| Soporte | Cobertura, coordinación, incidencias y seguimiento |
+
+Estos detalles describen qué se acuerda por proyecto; no representan entregas pasadas ni contratos existentes. Se conservan problema, trabajo incluido y objetivo del servicio. No se muestran porcentajes de rendimiento ni indicadores vacíos.
+
+El proceso se presenta en cuatro paneles: diseño de la partida, preparación del servidor, pruebas y coordinación del evento. Se adapta de cuatro a dos y una columna según el ancho disponible.
+
+## 7. Equipo y recursos originales
+
+Los visores de Icelay y Mqwtzz mantienen modelos CSS 3D `slim`, brazos de tres píxeles, overlays y skins locales de 64 × 64. Cada uno usa su propia capa de OptiFine: Icelay, blanca con corazón celeste; Mqwtzz, negra con símbolo blanco. Menace deja de mostrarse.
+
+Los PNG de OptiFine son originales de 92 × 44, guardados sin modificar. El modelo conserva sus UV y su geometría; el tamaño lógico de textura es 46 × 22, equivalente al factor de resolución 2 del atlas. Se verifican las dimensiones al cargar. Cada modelo conserva 78 caras, su seguimiento del mouse, el giro y los controles de teclado.
+
+Las fichas incluyen una bio y tres grupos de experiencia, con iconos SVG discretos y separadores. Icelay: plugins y mecánicas; gameplay y construcción; comandos y moderación. Mqwtzz: comandos y moderación; plugins y construcción; gestión de eventos. El botón de giro y el perfil de NameMC se sitúan inmediatamente bajo el visor para poder ver el resultado sin recorrer toda la ficha.
+
+Se mantienen seguimiento del ratón, giro por arrastre, inclinación limitada, captura y cancelación del puntero. El gesto vertical táctil conserva el scroll nativo mediante `touch-action: pan-y`. Las flechas, Home y los botones «Ver capa» / «Ver frente» permiten control alternativo. La reducción de movimiento desactiva el seguimiento decorativo sin bloquear el giro manual.
+
+Los dos modelos comparten un solo `requestAnimationFrame` para las transformaciones. Los eventos de mouse guardan el último estado; las lecturas de posición se agrupan antes de escribir estilos. Los límites se cachean y se invalidan con scroll, resize y cambios de tamaño del documento, incluidos acordeones y fuentes. El bucle termina al alcanzar su destino. `skin-in-view` suspende la flotación y el movimiento de la capa fuera de pantalla; `effects-suspended` los pausa al perder foco. El texto de ayuda queda solo para lectores de pantalla mediante `sr-only`, conservando `aria-describedby`.
+
+Los archivos originales están en `static/images/team/`. `sources.json` registra UUID, perfil, modelo, URL, dimensiones, SHA-256 y consulta. Las skins son copias de las texturas públicas de Mojang; las capas proceden de OptiFine. No hay sincronización automática. Los perfiles enlazados siguen siendo [iCelaay](https://es.namemc.com/profile/iCelaay.1) y [mqwtzz](https://es.namemc.com/profile/mqwtzz.1).
+
+Capas verificadas el 11 de diciembre de 2026 en el servidor oficial de OptiFine: [iCelaay.png](http://s.optifine.net/capes/iCelaay.png) y [mqwtzz.png](http://s.optifine.net/capes/mqwtzz.png), ambas HTTP 200 con tipo `image/png`. NameMC no permitió consultar las capas mediante la herramienta de investigación; se usó la fuente del proveedor para los nombres de Minecraft ya confirmados. El [formato del atlas](https://optifine.readthedocs.io/capes.html#technical-details) queda documentado en el manifiesto. La web muestra una copia local y no modifica las cuentas. Si falla una textura, siguen disponibles nombre y enlace del perfil.
+
+## 8. Archivo visual
+
+Las seis capturas mantienen color, resolución original y relación de aspecto. Los recursos son `galeria-vitrales.png`, `sala-prismarina.png`, `escena-personajes.png`, `fortaleza-exterior.png`, `caverna-cian.png` y `arena-interior.png`.
+
+La primera y última imagen ocupan el ancho completo; las intermedias forman dos columnas en escritorio y una en móvil. Las dimensiones originales van de 1149 × 641 a 1920 × 1080. La vista ampliada conserva ajuste `contain`, navegación, Escape y retorno del foco.
+
+## 9. Movimiento y partículas
+
+La estela `#cursor-trail` interpola cada cuatro píxeles: hasta 144 partículas, 24 puntos pendientes y 64 emisiones por cuadro, con hasta 60 dibujos por segundo y DPR máximo de 1,25. Reutiliza arrays de capacidad fija; evita asignaciones y desplazamientos de arrays en cada cuadro. Se limpia con arrastre, teclado, scroll, pérdida de foco, salida o pestaña oculta. En punteros sin hover fino no registra eventos de estela y su buffer queda en 1 × 1.
+
+`#ambient-snow` contiene 72 copos en escritorio y 36 por debajo de 700 px o sin hover fino, frente a los 32/16 anteriores. Cada sexto copo es una pequeña cruz de píxeles. Se dibuja hasta 30 veces por segundo con DPR 1, movimiento dependiente del tiempo, opacidad baja y sin filtros de canvas. Vive por encima del vidrio para que la nieve no cambie la muestra del desenfoque; no intercepta clics.
+
+Nieve y estela comparten un solo programador de cuadros. Se cancela al pausar, perder foco u ocultar la pestaña. Las posiciones de nieve están normalizadas y sobreviven a cambios de tamaño. Los resize se agrupan durante 160 ms y solo reasignan buffers si cambian las dimensiones; el ancho útil excluye la barra de desplazamiento para alinear la estela con el puntero. Los canvases tienen tamaño CSS de viewport independiente de su resolución interna.
+
+Ambos canvases son decorativos, con `aria-hidden` y `pointer-events: none`. `prefers-reduced-motion` gobierna nieve, estela y animaciones decorativas. Se retiran los controles «Movimiento» y «Pausar cinta», sus IDs y sus listeners. La cinta se mueve automáticamente mientras está visible, sin pausa al pasar el mouse; solo se suspende fuera de pantalla, al perder foco o por la preferencia de movimiento reducido.
+
+Las entradas se disparan una vez por `IntersectionObserver`: opacidad en las imágenes y desplazamiento breve de 7 px en titulares, sin animar el blur ni trasladar paneles grandes. `reveal-done` impide repetir entradas al reactivar los efectos. En móvil duran entre 350 y 400 ms. El contenido permanece visible sin JavaScript. Pestaña inactiva y reducción de movimiento gobiernan las animaciones decorativas.
+
+## 10. Contacto y validación
+
+Destinos confirmados: [Discord del estudio](https://discord.gg/vZCk9dtVU), [Mqwtzz](https://discord.com/users/823903743342542889) e [Icelay](https://discord.com/users/1286861972205207584). Los enlaces externos conservan `noopener noreferrer`.
+
+Comprobaciones de esta revisión realizadas el 11 de diciembre de 2026:
+
+- Flask responde HTTP 200 en `/` y los once recursos de imagen actuales. `app.py` conserva el SHA-256 `ea144b52274a9a81b4e4d5e585b3568022c9d5a75312dcbaeaefc4e3ee211543`.
+- Hay 40 IDs únicos: se retiraron únicamente `motion-toggle`, `ticker-toggle`, `servicio-servidores` y `panel-servidores`, según el pedido. Referencias ARIA, anclajes principales, todos los atributos `data-*`, destinos de enlaces y etiquetas Jinja comprobados. El equipo sigue antes de la galería.
+- Sin marcadores de contenido pendiente, pseudocódigo, códigos de barras, fichas de proyectos sin datos ni calculadora. Hay tres fichas de detalles del encargo y un único H1.
+- Los tres scripts integrados pasan el análisis de sintaxis; el navegador no registró errores de JavaScript durante las comprobaciones.
+- Inspeccionadas portada, nieve, paneles y skins en escritorio; vistas de 320, 390 y 768 píxeles sin desbordamiento horizontal. Blur de 14 px en escritorio y 8 px en móvil confirmado. El texto auxiliar bajo las skins está recortado a 1 px y el pie de galería ya no existe.
+- Acordeón de soporte abre correctamente en 320 px. La comprobación previa de galería conserva la captura de 1366 × 768 a color, sin filtro y con ajuste `contain`.
+- Arrastre real del visor de Icelay comprobado en revisiones anteriores. En la revisión 12 se verificaron el botón de giro y las flechas con ambas capas OptiFine, incluidas vistas posteriores. Los dos modelos mantienen 78 caras texturizadas.
+- La animación de skins pasa de pausada a activa al entrar en pantalla y vuelve a pausarse al salir. La suspensión automática se mantiene sin controles visibles.
+- Como respaldo de la optimización de la revisión 9, `verify-motion-v9.cjs` cubre densidad 72/36, DPR, buffer táctil, límites de emisión y ciclo de vida; `verify-skin-v9.cjs` cubre agrupación de eventos, caché, giro y gestos; `verify-page-v9.py` conserva el contrato de esa revisión. Sus resultados son históricos.
+- Las vistas móviles se verificaron con tamaños de navegador; los casos de puntero táctil y movimiento reducido se probaron en un entorno aislado. No se midieron FPS en un teléfono físico ni se realizó una auditoría completa de accesibilidad.
+
+Validación específica del menú, revisión 10:
+
+- Vistas de 320 y 390 px: cabecera de 68 px, ocho enlaces legibles, apertura y cierre sin desbordamiento horizontal.
+- Tab entra en el primer enlace; Escape devuelve el foco al botón. Seleccionar Servicios actualiza `#servicios`, enfoca la sección y cierra el panel. Clic exterior verificado.
+- Cambio 760 → 761 px con el menú abierto: navegación visible y sin `inert` en escritorio; retorno a 760 px cierra y devuelve foco al botón.
+- Orientación horizontal de 740 × 320: panel con scroll interno y borde inferior dentro del viewport.
+- Restaurada la vista normal de escritorio. Sin errores de JavaScript; los tres scripts pasan sintaxis y Flask devuelve HTTP 200 con backend intacto.
+
+Validación específica de la revisión 11:
+
+- Tres servicios con numeración 01–03; los dos controles de cinta/movimiento ya no existen en el DOM. La cinta visible mantuvo `animation-play-state: running` y cambió su transformación entre observaciones.
+- Hover real en Mecánicas: escala 1,025 y color de hielo. Titular principal: escala 1,025. Botón de contacto con foco: ampliación y contorno visibles.
+- Acordeón de soporte y menú móvil comprobados a 320 px, sin desbordamiento horizontal. Navegador restaurado a su tamaño normal y sin errores de JavaScript.
+- Análisis de sintaxis de los tres scripts, integridad del backend, referencias ARIA y HTTP 200 comprobados. Las pruebas archivadas de versiones anteriores conservan sus expectativas históricas y no representan la UI actual.
+
+Validación específica de la revisión 12:
+
+- Lema y textos de portada legibles a 320 px; sin desbordamiento a 320 y 768 px. Permadeath y SMP aparecen como etiquetas distintas y separados en la cinta.
+- Dos fichas con tres grupos de experiencia cada una; Mqwtzz figura en operación y configuración, sin atribuciones de desarrollo de plugins.
+- Ambos PNG originales de 92 × 44 cargan correctamente. Vistas posteriores inspeccionadas: corazón celeste de Icelay y símbolo blanco de Mqwtzz, sin estirar el atlas. Controles junto al visor comprobados en móvil.
+- Se conservan 40 IDs, anclas, enlaces, etiquetas Jinja y atributos dinámicos, salvo los dos `data-cape` sustituidos por petición expresa. Backend intacto, tres scripts con sintaxis válida y navegador sin errores de JavaScript. Tamaño normal del navegador restaurado.

@@ -1,0 +1,5 @@
+Herramienta: ImageGen integrada. Modo: edición. transparent_background: true.
+Entrada: static/images/cloudcore-logo.jpg
+Salida integrada: static/images/cloudcore-mark.png
+
+Edit target: the supplied CloudCore pixel-art logo. Use case: precise-object-edit / background removal for a website brand asset. Isolate ONLY the existing central white cloud and blue ice cube together as one mark, preserving their original arrangement, pixel-art stepped silhouettes, dark outlines, blue and white shading, and proportions as faithfully as possible. Remove the entire blue-purple square background, ALL surrounding snowflakes, stars, detached pixels and decorative elements. Do not redesign the cloud or ice. No text, no extra objects, no new shadow or glow. Actual transparent alpha background, not a checkerboard baked into pixels. Center the cloud-and-ice mark on a tightly framed landscape canvas with a modest transparent margin, ready for a website header.

@@ -1,0 +1,59 @@
+        /* Equipo: texturas originales sobre un modelo CSS 3D, sin dependencias. */
+        .team-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 28px; align-items: start; }
+        .team-card { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: clip; }
+        .team-card-secondary { margin-top: 48px; }
+        .team-card:hover { border-color: var(--accent, #BAFCF7); }
+        .team-person-scene { --skin-unit: 8px; position: relative; height: 370px; background: var(--surface-raised); border-bottom: 1px solid var(--line); overflow: hidden; }
+        .team-person-scene::before { content: ''; position: absolute; inset: 54px 28px 30px; border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line); pointer-events: none; }
+        .team-person-scene::after { content: '+'; position: absolute; left: 22px; bottom: 19px; color: var(--accent-secondary, #7CBAC4); font: 1.2rem/1 var(--mono); pointer-events: none; }
+        .team-scene-label,.team-scene-cape { position: absolute; z-index: 2; font: .6875rem/1.5 var(--mono); letter-spacing: .05em; color: var(--muted); }
+        .team-scene-label { top: 20px; left: 22px; }
+        .team-scene-cape { right: 22px; bottom: 18px; color: var(--accent, #BAFCF7); }
+        .skin-stage { position: absolute; inset: 34px 0 20px; perspective: 850px; perspective-origin: 50% 42%; }
+        .skin-float { position: absolute; width: calc(var(--skin-unit) * 16); height: calc(var(--skin-unit) * 32); left: calc(50% - var(--skin-unit) * 8); top: calc(50% - var(--skin-unit) * 16); transform-style: preserve-3d; animation: team-skin-float 5.5s ease-in-out infinite; }
+        .team-card-secondary .skin-float { animation-delay: -2.5s; }
+        .skin-turn { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(-27deg); transition: transform .7s cubic-bezier(.16,1,.3,1); }
+        .team-person-scene.is-back .skin-turn { transform: rotateX(-7deg) rotateY(153deg); }
+        .mc-part,.mc-box { position: absolute; transform-style: preserve-3d; }
+        .mc-box { inset: 0; }
+        .mc-face { position: absolute; top: 50%; left: 50%; background-repeat: no-repeat; image-rendering: pixelated; backface-visibility: hidden; }
+        .mc-head { transform: rotateY(-5deg); }
+        .mc-arm-right { transform-origin: 50% 4%; transform: rotateZ(5deg) rotateX(-7deg); }
+        .mc-arm-left { transform-origin: 50% 4%; transform: rotateZ(-5deg) rotateX(7deg); }
+        .mc-leg-right { transform-origin: 50% 0; transform: rotateX(3deg); }
+        .mc-leg-left { transform-origin: 50% 0; transform: rotateX(-3deg); }
+        .mc-cape { transform-origin: 50% 0; transform: rotateX(-13deg); animation: team-cape-sway 4.5s ease-in-out infinite; }
+        .skin-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center; color: var(--muted); font: .75rem/1.5 var(--mono); }
+        .skin-fallback-head { position: relative; width: 80px; height: 80px; background-image: var(--skin-texture); background-size: 640px 640px; background-position: -80px -80px; image-rendering: pixelated; }
+        .skin-fallback-head::after { content: ''; position: absolute; inset: 0; background-image: var(--skin-texture); background-size: 640px 640px; background-position: -400px -80px; image-rendering: pixelated; }
+        .skin-ready .skin-fallback { display: none; }
+        .team-card-content { padding: 26px; }
+        .team-person-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+        .team-role { display: block; color: var(--muted); font: .75rem/1.5 var(--mono); margin-bottom: 8px; }
+        .team-person-heading h3 { color: var(--ink); font: 400 clamp(2.5rem,4vw,3.5rem)/1 var(--display); }
+        .team-person-handle { color: var(--accent-secondary, #7CBAC4); font: .6875rem/1.5 var(--mono); padding-bottom: 4px; }
+        .team-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+        .team-turn-button { border: 1px solid var(--accent, #BAFCF7); border-radius: 999px; background: var(--accent, #BAFCF7); color: var(--bg); padding: 11px 20px; min-height: 44px; font: 500 .75rem/1.5 var(--mono); text-transform: uppercase; }
+        .team-turn-button:hover { background: var(--ink); border-color: var(--ink); }
+        .team-turn-button:disabled { background: transparent; color: var(--muted); border-color: var(--line); cursor: default; }
+        .team-profile-link { min-height: 44px; display: inline-flex; align-items: center; font: .75rem/1.5 var(--mono); color: var(--ink); }
+        .team-profile-link:hover { color: var(--accent, #BAFCF7); }
+        .team-note { margin-top: 24px; font-size: .8125rem; color: var(--muted); max-width: 80ch; }
+        .team-load-status { color: var(--muted); font-size: .8125rem; }
+        .team-load-status:not(:empty) { margin-top: 16px; }
+        .effects-paused .skin-float,.effects-paused .mc-cape { animation-play-state: paused; }
+        .effects-paused .skin-turn { transition: none; }
+        @keyframes team-skin-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes team-cape-sway { 0%,100% { transform: rotateX(-13deg); } 50% { transform: rotateX(-17deg); } }
+        @media (max-width: 760px) {
+            .team-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+            .team-card-secondary { margin-top: 0; }
+            .team-person-scene { height: 350px; }
+            .team-card-content { padding: 24px 20px; }
+            .team-person-heading { align-items: start; flex-wrap: wrap; gap: 12px; }
+            .team-person-handle { align-self: end; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skin-float,.mc-cape { animation: none; }
+            .skin-turn { transition: none; }
+        }

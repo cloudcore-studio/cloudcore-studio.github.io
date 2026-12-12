@@ -1,0 +1,119 @@
+{
+  "retrieved_on": "2026-12-11",
+  "notes": [
+    "Public skin texture snapshots from Mojang profile/session APIs. PNGs copied without content modifications.",
+    "Displayed capes are individual public OptiFine textures fetched by the exact Minecraft usernames supplied by the user. Original PNG bytes are preserved.",
+    "NameMC profile pages could not be retrieved by the web tool. Capes were obtained directly from the public official OptiFine cape server; HTTPS refused the connection, while the documented HTTP endpoint returned PNGs with status 200.",
+    "Both cape images are 92x44. OptiFine places them unchanged on a 128x64 virtual canvas. The CSS renderer can sample the original PNG using logical textureSize [46,22] with its existing 64x32 UV coordinates, corresponding to source pixels at scale 2.",
+    "Copyright and skin authorship remain with their respective rights holders; no separate license was provided by the texture API."
+  ],
+  "profiles": [
+    {
+      "display_name": "Mqwtzz",
+      "minecraft_name": "mqwtzz",
+      "uuid": "a46ef878e8e14f819f09b69407798c0f",
+      "model": "slim",
+      "profile_url": "https://es.namemc.com/profile/mqwtzz.1",
+      "identity_api_url": "https://api.mojang.com/users/profiles/minecraft/mqwtzz",
+      "texture_api_url": "https://sessionserver.mojang.com/session/minecraft/profile/a46ef878e8e14f819f09b69407798c0f",
+      "skin_texture_url": "https://textures.minecraft.net/texture/391df18cd46fa6e0ad8589df343794e0ae964c86defd95ee87abb8f4557477f9",
+      "skin_file": "mqwtzz-skin.png",
+      "dimensions": [
+        64,
+        64
+      ],
+      "sha256": "391df18cd46fa6e0ad8589df343794e0ae964c86defd95ee87abb8f4557477f9",
+      "equipped_cape_url": "https://textures.minecraft.net/texture/dbc21e222528e30dc88445314f7be6ff12d3aeebc3c192054fba7e3b3f8c77b1",
+      "displayed_cape_file": "mqwtzz-optifine-cape.png",
+      "displayed_cape_provider": "OptiFine",
+      "displayed_cape_url": "http://s.optifine.net/capes/mqwtzz.png"
+    },
+    {
+      "display_name": "Icelay",
+      "minecraft_name": "iCelaay",
+      "uuid": "ff6e2ee2cc214f79a23b5204f0de1c46",
+      "model": "slim",
+      "profile_url": "https://es.namemc.com/profile/iCelaay.1",
+      "identity_api_url": "https://api.mojang.com/users/profiles/minecraft/iCelaay",
+      "texture_api_url": "https://sessionserver.mojang.com/session/minecraft/profile/ff6e2ee2cc214f79a23b5204f0de1c46",
+      "skin_texture_url": "https://textures.minecraft.net/texture/f2fab0de8734b2204730804bd1864d8b7b2e8067ef7992a89c7e103b60ae5808",
+      "skin_file": "icelay-skin.png",
+      "dimensions": [
+        64,
+        64
+      ],
+      "sha256": "f2fab0de8734b2204730804bd1864d8b7b2e8067ef7992a89c7e103b60ae5808",
+      "equipped_cape_url": "https://textures.minecraft.net/texture/5ec930cdd2629c8771655c60eebeb867b4b6559b0e6d3bc71c40c96347fa03f0",
+      "displayed_cape_file": "icelay-optifine-cape.png",
+      "displayed_cape_provider": "OptiFine",
+      "displayed_cape_url": "http://s.optifine.net/capes/iCelaay.png"
+    }
+  ],
+  "previous_displayed_cape": {
+    "name": "Menace",
+    "texture_url": "https://textures.minecraft.net/texture/dbc21e222528e30dc88445314f7be6ff12d3aeebc3c192054fba7e3b3f8c77b1",
+    "file": "menace-cape.png",
+    "dimensions": [
+      64,
+      32
+    ],
+    "sha256": "ff0a0e197fda64b781c8fb80380057af1f8c917d74219762611fd5cf5fc59298",
+    "identification_sources": [
+      "https://minecraft.wiki/w/Menace_Cape",
+      "https://mcprofiles.me/capes/official/menace"
+    ],
+    "matched_equipped_profile": "mqwtzz"
+  },
+  "capes": [
+    {
+      "owner": "Mqwtzz",
+      "provider": "OptiFine",
+      "lookup_name": "mqwtzz",
+      "texture_url": "http://s.optifine.net/capes/mqwtzz.png",
+      "file": "mqwtzz-optifine-cape.png",
+      "dimensions": [
+        92,
+        44
+      ],
+      "sha256": "1b3c239baaad9b500779965efb0a993ef1c4e3eca1cf8474aebdfd09583b2872",
+      "http_status": 200,
+      "content_type": "image/png",
+      "retrieved_on": "2026-12-11",
+      "virtual_canvas_dimensions": [
+        128,
+        64
+      ],
+      "logical_texture_size": [
+        46,
+        22
+      ],
+      "source_pixels_per_uv_unit": 2,
+      "format_reference": "https://optifine.readthedocs.io/capes.html#technical-details"
+    },
+    {
+      "owner": "Icelay",
+      "provider": "OptiFine",
+      "lookup_name": "iCelaay",
+      "texture_url": "http://s.optifine.net/capes/iCelaay.png",
+      "file": "icelay-optifine-cape.png",
+      "dimensions": [
+        92,
+        44
+      ],
+      "sha256": "6266581d783aee176316a238fe1e14463801a2cf4d0f6674f9e250bdcf57e5ba",
+      "http_status": 200,
+      "content_type": "image/png",
+      "retrieved_on": "2026-12-11",
+      "virtual_canvas_dimensions": [
+        128,
+        64
+      ],
+      "logical_texture_size": [
+        46,
+        22
+      ],
+      "source_pixels_per_uv_unit": 2,
+      "format_reference": "https://optifine.readthedocs.io/capes.html#technical-details"
+    }
+  ]
+}
