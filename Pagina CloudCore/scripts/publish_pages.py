@@ -114,6 +114,8 @@ def main():
     settings = {"build_type": "legacy", "source": {"branch": PAGES_BRANCH, "path": "/"}}
     if not pages or pages.get("build_type") != "legacy" or pages.get("source") != settings["source"]:
         api("PUT" if pages else "POST", f"{API}/pages", settings)
+        # A push to the former source may already be building; request the new source explicitly.
+        api("POST", f"{API}/pages/builds")
     print("Deployment requested. Verify GitHub Pages before sharing the public URL.")
     print("https://mqwtzzx.github.io/Page-CloudCore/")
 

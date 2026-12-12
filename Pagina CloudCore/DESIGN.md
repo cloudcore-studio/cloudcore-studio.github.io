@@ -1,7 +1,7 @@
 # CloudCore — Hielo, código y Navidad, revisión 15
 
 Fecha: 12 de diciembre de 2026.
-Estado: transiciones implementadas y comprobadas; cuenta GitHub autorizada y publicación en preparación.
+Estado: implementado, publicado y verificado en https://mqwtzzx.github.io/Page-CloudCore/.
 
 La revisión unifica las transiciones de Servicios, Equipo y Preguntas frecuentes. Conserva el contenido, los modelos, los efectos y el backend; añade una exportación estática y un flujo de publicación para GitHub Pages.
 
@@ -215,4 +215,12 @@ Validación específica de la revisión 15:
 
 El repositorio de destino es `mqwtzzx/Page-CloudCore`, que ya contenía el proyecto en `Pagina CloudCore/`. `scripts/publish_pages.py` conserva ese historial y actualiza la fuente en su ubicación existente; publica solo la exportación en una rama `gh-pages`. Pages usa esa rama y su raíz como fuente. El workflow personalizado preparado inicialmente queda archivado en `backups/pages-workflow-v15.yml`: la publicación desde rama utiliza los permisos de repositorio ya autorizados. README documenta el flujo y sus límites: Pages sirve archivos estáticos, no ejecuta Flask.
 
-`.gitignore` excluye `.venv`, `.env`, `.vscode`, `backups` y `dist` de nuevas incorporaciones locales. El publicador utiliza una lista explícita de archivos del proyecto y no modifica los archivos históricos subidos anteriormente por el usuario. La rama pública contiene únicamente HTML, imágenes y `.nojekyll`; no se reescribe el historial ni se fuerza una actualización de rama. La dirección prevista es `https://mqwtzzx.github.io/Page-CloudCore/` y debe verificarse tras el despliegue.
+`.gitignore` excluye `.venv`, `.env`, `.vscode`, `backups` y `dist` de nuevas incorporaciones locales. El publicador utiliza una lista explícita de archivos del proyecto y no modifica los archivos históricos subidos anteriormente por el usuario. La rama pública contiene únicamente HTML, imágenes y `.nojekyll`; no se reescribe el historial ni se fuerza una actualización de rama.
+
+Publicación verificada el 12 de diciembre de 2026:
+
+- URL pública: https://mqwtzzx.github.io/Page-CloudCore/ ; HTTPS obligatorio y Pages en estado `built`.
+- Fuente: `gh-pages`, raíz `/`, commit `2479c0267ac1292ac006308bb9588cca219d5ae3`. Despliegue de GitHub `49002485417` completado correctamente.
+- HTML y once imágenes públicas responden HTTP 200 y coinciden byte por byte con la exportación local. Los trece archivos de publicación incluyen `.nojekyll`.
+- En el sitio público se comprobaron Servicios, FAQ, menú móvil a 390 px y giro de la capa OptiFine. Ambas skins tienen sus 78 caras; sin errores de JavaScript ni desbordamiento horizontal en la vista móvil. Se restauró el viewport de escritorio.
+- Cada actualización se publica con `scripts/publish_pages.py`; guardar cambios localmente no cambia por sí solo la web pública. El script solicita una nueva construcción si cambia la fuente de Pages.
