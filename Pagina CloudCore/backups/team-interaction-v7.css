@@ -1,8 +1,0 @@
-        /* Visores: arrastre horizontal libre, desplazamiento vertical nativo en móvil. */
-        .team-person-scene.skin-interactive { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-        .team-person-scene.is-dragging { cursor: grabbing; }
-        .team-person-scene:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; }
-        .skin-interactive .skin-turn,.skin-interactive.is-back .skin-turn { transition: none; }
-        .skin-interactive .mc-head { transform-origin: 50% 100%; transition: none; }
-        .is-dragging .skin-float,.is-dragging .mc-cape { animation-play-state: paused; }
-        .team-interaction-hint { font: .75rem/1.7 var(--mono); color: var(--muted); margin-top: 20px; max-width: 76ch; }

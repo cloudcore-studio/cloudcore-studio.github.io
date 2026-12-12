@@ -6,7 +6,7 @@
     <meta name="description" content="CloudCore es un estudio independiente de Minecraft. Creamos eventos propios, plugins y mecánicas, configuramos servidores y colaboramos con otros estudios.">
     <meta name="theme-color" content="#1B2A2F">
     <title>CloudCore — Estudio de Minecraft y eventos propios</title>
-    <link rel="icon" href="/static/images/cloudcore-mark.png" type="image/png">
+    <link rel="icon" href="./static/images/cloudcore-mark.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -47,9 +47,8 @@ img { display:block; max-width:100%; height:auto; }
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
 [hidden] { display:none!important; }
 .wrap { width:min(calc(100% - var(--gutter)*2),var(--max)); margin-inline:auto; }
-.meta,.eyebrow,.section-index,dt { font:400 .75rem/1.6 var(--mono); }
-.eyebrow,.section-index { letter-spacing:.06em; text-transform:uppercase; }
-.section-index { display:flex; align-items:center; gap:10px; color:var(--ice-blue); margin-bottom:18px; }
+.meta,.eyebrow,dt { font:400 .75rem/1.6 var(--mono); }
+.eyebrow { letter-spacing:.06em; text-transform:uppercase; }
 .content-icon { width:22px; height:22px; flex-shrink:0; color:var(--ice-blue); }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 .skip-link { position:absolute; left:20px; top:-100px; padding:12px 20px; background:var(--accent); color:var(--bg); z-index:20; }
@@ -100,7 +99,6 @@ section { scroll-margin-top:28px; }
 .text-link:hover,.team-profile-link:hover { color:var(--accent); }
 
 .hero { position:relative; padding-block:42px 30px; }
-.hero-meta { display:flex; justify-content:space-between; gap:24px; margin-bottom:36px; color:var(--accent-secondary); font-size:.65rem; }
 .hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:56px; align-items:center; }
 .hero-copy h1 span { display:block; }
 .frost-text { color:var(--ice-blue); text-shadow:0 0 32px rgb(178 213 255 / .13); }
@@ -136,10 +134,9 @@ section { scroll-margin-top:28px; }
 .service-compact { color:var(--muted); font:.6rem/1.5 var(--mono); }
 .service-indicator { font:1.5rem/1 var(--display); color:var(--accent-secondary); }
 .is-open .service-number,.is-open .service-indicator { color:var(--accent); }
-.service-panel { display:grid; grid-template-rows:1fr; }
+.service-panel { overflow:clip; }
+.service-panel[hidden] { display:none; }
 .service-panel-inner { overflow:hidden; min-height:0; }
-.js .service-panel { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .36s var(--ease),visibility .36s; }
-.js .is-open .service-panel { grid-template-rows:1fr; visibility:visible; }
 .service-content { margin:0 26px; padding:4px 0 26px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:28px; align-items:start; }
 .service-spec { min-width:0; padding:14px 0; }
 .service-spec>div+div { margin-top:22px; }
@@ -175,12 +172,20 @@ dd { color:var(--muted); font-size:.94rem; }
 .studio-expertise .eyebrow { color:var(--lilac); }
 .format-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .own-events { padding:36px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
-.own-events h3 { margin:14px 0; color:var(--ice-blue); }
+.own-events h3 { margin:0 0 14px; color:var(--ice-blue); }
 .own-events p { max-width:52ch; }
 .own-events .action { flex-shrink:0; max-width:100%; }
-.team-bio { margin-top:22px; font-size:.94rem; }
-.team-expertise { margin-top:24px; border-top:1px solid var(--glass-edge); }
-.team-expertise>div { padding-block:18px; border-bottom:1px solid var(--glass-edge); }
+.team-bio { margin:0 0 18px; font-size:.875rem; line-height:1.7; }
+.team-details { margin-top:0; border-top:1px solid var(--glass-edge); }
+.team-details summary { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; list-style:none; cursor:pointer; color:var(--ice-blue); font:500 .8rem/1.5 var(--body); }
+.team-details summary::-webkit-details-marker { display:none; }
+.team-details summary:hover { color:var(--accent); }
+.team-details-icon { width:18px; height:18px; flex-shrink:0; transition:transform .2s var(--ease); }
+.team-details[open]:not(.details-ready) .team-details-icon,.team-details.is-expanded .team-details-icon { transform:rotate(180deg); }
+.team-details-panel,.faq-panel { overflow:clip; }
+.team-expertise { margin-top:0; }
+.team-expertise>div { padding-block:14px; border-bottom:1px solid var(--glass-edge); }
+.team-expertise>div:last-child { border-bottom:0; padding-bottom:0; }
 .team-expertise dt { display:flex; align-items:center; gap:10px; margin-bottom:7px; color:var(--ice-blue); font:500 .875rem/1.5 var(--body); }
 .team-expertise dt svg { width:18px; height:18px; flex-shrink:0; color:var(--accent-secondary); }
 .team-expertise dd { padding-left:28px; font-size:.83rem; line-height:1.7; }
@@ -206,6 +211,10 @@ dd { color:var(--muted); font-size:.94rem; }
 .faq-state { font:.6rem/1.5 var(--mono); color:var(--accent-secondary); }
 .when-open,details[open] .when-closed { display:none; }
 details[open] .when-open { display:inline; }
+details.details-ready .when-open { display:none; }
+details.details-ready .when-closed { display:inline; }
+details.details-ready.is-expanded .when-open { display:inline; }
+details.details-ready.is-expanded .when-closed { display:none; }
 .faq-answer { padding-bottom:24px; font-size:.9rem; }
 .contact-layout { display:grid; grid-template-columns:1.1fr 1fr; gap:60px; }
 .contact-copy { margin-top:24px; }
@@ -247,7 +256,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
   .header-identity { gap:12px; } .brand-name { font-size:1.45rem; } .brand img { width:42px; height:35px; } .brand-name small { font-size:.45rem; }
   .season-badge { padding:8px; font-size:.6rem; } .season-badge span { display:none; }
   .main-nav { padding:5px; gap:2px; } .main-nav a { min-height:48px; padding:9px 7px; font-size:.7rem; gap:7px; } .main-nav a small { display:none; } .nav-icon { width:16px; height:16px; }
-  .hero { padding-top:28px; } .hero-meta span:last-child { display:none; } .hero-meta { margin-bottom:24px; font-size:.55rem; }
+  .hero { padding-top:28px; }
   .hero-grid,.section-head,.studio-layout,.studio-expertise,.faq-layout,.contact-layout { grid-template-columns:minmax(0,1fr); gap:28px; }
   h1 { font-size:clamp(2.75rem,8.5vw,4rem); } .hero-description { margin-top:24px; } .hero-art { padding:12px; } .collage { height:340px; }
   .hero-actions .action { padding-inline:18px; font-size:.8rem; }
@@ -264,17 +273,16 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .js .service-panel,.action,.action::after,.nav-icon,.gallery-image,.process-step { transition:none; } .reveal,.reveal h2,.ambient-backdrop span { animation:none!important; } }
 
         /* Equipo: texturas originales sobre un modelo CSS 3D, sin dependencias. */
-        .team-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 28px; align-items: start; }
-        .team-card { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: clip; }
-        .team-card-secondary { margin-top: 48px; }
+        .team-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; align-items: stretch; }
+        .team-card { min-width: 0; display:flex; flex-direction:column; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: clip; }
         .team-card:hover { border-color: var(--accent, #BAFCF7); }
-        .team-person-scene { --skin-unit: 8px; position: relative; height: 370px; background: var(--surface-raised); border-bottom: 1px solid var(--line); overflow: hidden; }
+        .team-person-scene { --skin-unit: 10.5px; position: relative; height: 440px; flex-shrink:0; background: var(--surface-raised); border-bottom: 1px solid var(--line); overflow: hidden; }
         .team-person-scene::before { content: ''; position: absolute; inset: 54px 28px 30px; border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line); pointer-events: none; }
         .team-person-scene::after { content: '+'; position: absolute; left: 22px; bottom: 19px; color: var(--accent-secondary, #7CBAC4); font: 1.2rem/1 var(--mono); pointer-events: none; }
         .team-scene-label,.team-scene-cape { position: absolute; z-index: 2; font: .6875rem/1.5 var(--mono); letter-spacing: .05em; color: var(--muted); }
         .team-scene-label { top: 20px; left: 22px; }
         .team-scene-cape { right: 22px; bottom: 18px; color: var(--accent, #BAFCF7); }
-        .skin-stage { position: absolute; inset: 34px 0 20px; perspective: 850px; perspective-origin: 50% 42%; }
+        .skin-stage { position: absolute; inset: 38px 0 24px; perspective: 1100px; perspective-origin: 50% 42%; }
         .skin-float { position: absolute; width: calc(var(--skin-unit) * 16); height: calc(var(--skin-unit) * 32); left: calc(50% - var(--skin-unit) * 8); top: calc(50% - var(--skin-unit) * 16); transform-style: preserve-3d; animation: team-skin-float 5.5s ease-in-out infinite; }
         .team-card-secondary .skin-float { animation-delay: -2.5s; }
         .skin-turn { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(-27deg); transition: transform .7s cubic-bezier(.16,1,.3,1); }
@@ -313,7 +321,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         @media (max-width: 760px) {
             .team-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
             .team-card-secondary { margin-top: 0; }
-            .team-person-scene { height: 350px; }
+            .team-person-scene { --skin-unit:10px; height:400px; }
             .team-card-content { padding: 24px 20px; }
             .team-person-heading { align-items: start; flex-wrap: wrap; gap: 12px; }
             .team-person-handle { align-self: end; }
@@ -338,17 +346,28 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
 .team-person-scene::before { inset:auto; left:calc(50% - 110px); top:70px; width:220px; height:200px; border:0; border-radius:50%; background:#6C9AD6; filter:blur(56px); opacity:.22; }
 .team-card-secondary .team-person-scene::before { background:var(--lilac); }
 .team-person-scene::after { content:none; }
-.team-card-content { padding:30px; background:rgb(27 42 47 / .35); }
-.team-view-controls { margin-top:0; padding:14px 30px 20px; background:rgb(27 42 47 / .35); border-bottom:1px solid var(--glass-edge); }
-.team-person-heading h3 { font:600 clamp(2rem,3vw,2.7rem)/1.1 var(--display); letter-spacing:-.04em; }
+.team-card-content { padding:22px 28px 12px; background:rgb(27 42 47 / .35); display:flex; flex-direction:column; flex:1; }
+.team-view-controls { margin-top:0; padding:12px 28px; background:rgb(27 42 47 / .35); border-bottom:1px solid var(--glass-edge); gap:10px; }
+.team-person-heading h3 { font:600 clamp(1.85rem,3vw,2.4rem)/1.1 var(--display); letter-spacing:-.04em; }
 .team-role { font:.7rem/1.7 var(--body); color:var(--muted); }
 .team-turn-button { border-radius:12px; text-transform:none; font:600 .8rem/1.5 var(--body); padding:12px 20px; }
 .team-profile-link { font:.8rem/1.5 var(--body); }
-.team-card-secondary { margin-top:36px; }
+.team-card-secondary { margin-top:0; }
 .team-scene-label { color:var(--muted); font-size:.6rem; }
-.team-person-heading { align-items:start; }
+.team-person-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:end; padding:24px 28px; min-height:108px; background:rgb(27 42 47 / .35); border-bottom:1px solid var(--glass-edge); }
 .team-person-handle { align-self:end; font-size:.6rem; }
-@media(max-width:760px) { .team-card-secondary { margin-top:0; } .team-card-content { padding:24px; } .team-view-controls { padding:14px 24px 20px; } }
+@media(max-width:760px) {
+  .team-person-heading { padding:18px 20px; min-height:96px; gap:10px; }
+  .team-role { font-size:.65rem; margin-bottom:6px; }
+  .team-person-handle { font-size:.55rem; }
+  .team-card-content { padding:18px 20px 8px; }
+  .team-view-controls { padding:10px 16px; gap:8px; }
+  .team-view-controls .team-turn-button { padding:10px 14px; font-size:.75rem; }
+  .team-view-controls .team-profile-link { font-size:.72rem; }
+  .team-bio { font-size:.83rem; margin-bottom:14px; }
+  .team-expertise dd { padding-left:0; font-size:.8rem; }
+}
+@media(prefers-reduced-motion:reduce) { .team-details-icon { transition:none; } }
 
 /* Mismo acabado de hielo, con menos superficies que recalcular durante el movimiento. */
 :root { --panel-blur:14px; }
@@ -475,6 +494,20 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
   .process-step h3,.team-person-heading h3,.gallery-caption h3 { scale:1!important; transition:none!important; }
 }
 
+/* Lectura con respuesta suave, sin cambiar el tamaño del flujo de texto. */
+@media (hover:hover) and (pointer:fine) {
+  main p:not(.sr-only):not(.team-load-status),main dd {
+    transform-origin:left center;
+    transition:scale .28s var(--ease),color .22s;
+  }
+  main p:not(.sr-only):not(.team-load-status):hover,main dd:hover {
+    scale:1.015; color:var(--ink);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  main p:not(.sr-only):not(.team-load-status),main dd { scale:1!important; transition:none!important; }
+}
+
 </style>
 </head>
 <body>
@@ -484,7 +517,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <div class="utility"><div class="wrap"><span class="utility-status" id="interface-status">Estudio independiente</span><span>MINECRAFT / CLOUDCORE</span><span class="utility-extra">EVENTOS PROPIOS // COLABORACIONES</span></div></div>
     <header class="site-header wrap">
-        <div class="header-identity"><a class="brand" href="#inicio" aria-label="CloudCore, inicio"><img src="/static/images/cloudcore-mark.png" width="1536" height="1024" alt=""><span class="brand-name">CloudCore<small>MINECRAFT / ESTUDIO INDEPENDIENTE</small></span></a><div class="season-badge" aria-label="Edición de Navidad"><svg class="season-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"/></svg><span>Edición de Navidad</span></div>
+        <div class="header-identity"><a class="brand" href="#inicio" aria-label="CloudCore, inicio"><img src="./static/images/cloudcore-mark.png" width="1536" height="1024" alt=""><span class="brand-name">CloudCore<small>MINECRAFT / ESTUDIO INDEPENDIENTE</small></span></a><div class="season-badge" aria-label="Edición de Navidad"><svg class="season-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"/></svg><span>Edición de Navidad</span></div>
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Abrir menú">
                 <span class="menu-toggle-label">Menú</span><span class="menu-toggle-icon" aria-hidden="true"></span>
             </button>
@@ -502,8 +535,6 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
     </header>
     <main id="contenido" tabindex="-1">
         <section class="hero wrap" id="inicio" aria-labelledby="titulo-inicio">
-            
-            <div class="hero-meta meta"><span>01 / ESTUDIO INDEPENDIENTE DE MINECRAFT</span><span>PLUGINS / SERVIDORES / MECÁNICAS</span></div>
             <div class="hero-grid">
                 <div class="hero-copy">
                     <h1 id="titulo-inicio"><span>Construimos</span> <span>mundos para</span> <span class="frost-text">jugar juntos.</span></h1>
@@ -512,7 +543,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                     <div class="hero-actions"><a class="action" href="#servicios">Crear mi evento</a><a class="action secondary" href="#contacto">Hablemos del evento</a></div>
                 </div>
                 <figure class="hero-art glass-panel reveal">
-                    <div class="collage"><img class="collage-main" src="/static/images/caverna-cian.png" width="1366" height="768" fetchpriority="high" alt="Caverna de Minecraft con un recorrido central y formaciones de piedra"><img class="collage-side" src="/static/images/fortaleza-exterior.png" width="1919" height="1079" alt="Detalle de una fortaleza de Minecraft" aria-hidden="true"><span class="art-label">Dentro del mundo Minecraft</span><span class="art-stamp">El escenario es solo<br>el comienzo.</span></div>
+                    <div class="collage"><img class="collage-main" src="./static/images/caverna-cian.png" width="1366" height="768" fetchpriority="high" alt="Caverna de Minecraft con un recorrido central y formaciones de piedra"><img class="collage-side" src="./static/images/fortaleza-exterior.png" width="1919" height="1079" alt="Detalle de una fortaleza de Minecraft" aria-hidden="true"><span class="art-label">Dentro del mundo Minecraft</span><span class="art-stamp">El escenario es solo<br>el comienzo.</span></div>
                     <figcaption class="art-footer"><span>Escenarios, atmósferas y detalles<br>del universo Minecraft.</span><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/><path d="m7 9 5-3 5 3"/></svg></figcaption>
                 </figure>
             </div>
@@ -523,7 +554,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         </div>
 
         <section class="chapter wrap reveal" id="servicios" aria-labelledby="titulo-servicios">
-            <div class="section-head"><div><span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>02 / SERVICIOS PARA TU SERVIDOR</span><h2 id="titulo-servicios">La parte técnica<br><em>de tu evento.</em></h2></div><p>Tres formas de trabajar con CloudCore. Abre cada servicio para conocer qué podemos preparar y qué necesitamos definir contigo.</p></div>
+            <div class="section-head"><div><h2 id="titulo-servicios">La parte técnica<br><em>de tu evento.</em></h2></div><p>Tres formas de trabajar con CloudCore. Abre cada servicio para conocer qué podemos preparar y qué necesitamos definir contigo.</p></div>
             <noscript><p>Las fichas están desplegadas. Puedes consultar todos los servicios y contactar por Discord.</p></noscript>
             <div class="service-workspace">
                 <div><ol class="service-list">
@@ -532,7 +563,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                         <div class="service-panel" id="panel-plugins" role="region" aria-labelledby="servicio-plugins"><div class="service-panel-inner"><div class="service-content">
                             <dl class="service-spec"><div><dt>Lo que resolvemos</dt><dd>El evento necesita funciones que los plugins disponibles no cubren.</dd></div><div><dt>Qué incluye el trabajo</dt><dd><ul><li>Plugin para las funciones acordadas.</li><li>Archivos de configuración.</li><li>Instrucciones de instalación y uso.</li></ul></dd></div><div class="result"><dt>Para tu evento</dt><dd>Incorporar las funciones del evento mediante una implementación específica y configurable.</dd></div></dl>
                             <div class="service-detail"><div class="detail-heading"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><h4>Definimos el plugin contigo</h4></div><dl class="detail-list"><div><dt>Funciones</dt><dd>Reglas del evento, acciones disponibles y comportamiento esperado.</dd></div><div><dt>Integración</dt><dd>Versión de Minecraft, plataforma y plugins con los que debe convivir.</dd></div><div><dt>Ajustes</dt><dd>Parámetros que tu equipo necesita modificar durante la preparación.</dd></div><div><dt>Entrega</dt><dd>Instalación, configuración e instrucciones de uso según el alcance acordado.</dd></div></dl></div>
-                            
+
                             <div class="service-tags"><span>Lógica a medida</span><span>Configuración</span><span>Documentación</span></div>
                         </div></div></div>
                     </article></li>
@@ -541,7 +572,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                         <div class="service-panel" id="panel-mecanicas" role="region" aria-labelledby="servicio-mecanicas"><div class="service-panel-inner"><div class="service-content">
                             <dl class="service-spec"><div><dt>Lo que resolvemos</dt><dd>Tienes retos, reglas o habilidades en mente y necesitas llevarlos al juego mediante mecánicas, plugins y comandos.</dd></div><div><dt>Qué incluye el trabajo</dt><dd><ul><li>Implementación de las reglas y estados acordados.</li><li>Parámetros para ajustar la mecánica.</li><li>Escenarios de prueba ligados al evento.</li></ul></dd></div><div class="result"><dt>Para tu evento</dt><dd>Transformar el diseño del evento en una experiencia que pueda jugarse, revisarse y ajustarse.</dd></div></dl>
                             <div class="service-detail"><div class="detail-heading"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/><path d="m7 9 5-3 5 3"/></svg><h4>Convertimos reglas en interacciones</h4></div><dl class="detail-list"><div><dt>Partida</dt><dd>Qué ocurre durante la espera, las rondas y el cierre.</dd></div><div><dt>Reglas</dt><dd>Condiciones de participación, eliminación, victoria y reinicio.</dd></div><div><dt>Control</dt><dd>Duración, dificultad y opciones que necesita ajustar la organización.</dd></div><div><dt>Pruebas</dt><dd>Situaciones de juego para revisar el funcionamiento de cada regla.</dd></div></dl></div>
-                            
+
                             <div class="service-tags"><span>Reglas</span><span>Interacciones</span><span>Escenarios de prueba</span></div>
                         </div></div></div>
                     </article></li>
@@ -550,7 +581,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                         <div class="service-panel" id="panel-soporte" role="region" aria-labelledby="servicio-soporte"><div class="service-panel-inner"><div class="service-content">
                             <dl class="service-spec"><div><dt>Lo que resolvemos</dt><dd>Durante el evento, el equipo necesita atender incidencias y mantener el seguimiento de lo que ocurre.</dd></div><div><dt>Qué incluye el trabajo</dt><dd><ul><li>Ventana de cobertura técnica acordada.</li><li>Canal de coordinación con el estudio.</li><li>Registro de incidencias e intervenciones.</li></ul></dd></div><div class="result"><dt>Para tu evento</dt><dd>Contar con apoyo técnico y un criterio de actuación durante el horario acordado.</dd></div></dl>
                             <div class="service-detail"><div class="detail-heading"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7Zm16 0h2v7h-4v-7Zm0 7v3h-7"/></svg><h4>Organizamos el apoyo técnico</h4></div><dl class="detail-list"><div><dt>Cobertura</dt><dd>Horario y tareas que requieren acompañamiento técnico.</dd></div><div><dt>Coordinación</dt><dd>Canal de contacto y responsables durante el evento.</dd></div><div><dt>Incidencias</dt><dd>Impacto sobre la partida y orden de atención.</dd></div><div><dt>Seguimiento</dt><dd>Registro de cambios e intervenciones para mantener informado al equipo.</dd></div></dl></div>
-                            
+
                             <div class="service-tags"><span>Cobertura acordada</span><span>Coordinación</span><span>Incidencias</span></div>
                         </div></div></div>
                     </article></li>
@@ -559,7 +590,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         </section>
 
 <section class="chapter wrap reveal" id="proceso" aria-labelledby="titulo-proceso">
-            <span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v5H4zm11 11h5v5h-5zM9 6h9v9M6 9v9h9"/></svg>03 / MÉTODO</span>
+
             <div class="section-head"><h2 id="titulo-proceso">Del diseño de la partida<br><em>al servidor.</em></h2><p>Ponemos en común las reglas, el desarrollo y la organización para que cada equipo sepa qué preparar antes del evento.</p></div>
             <ol class="process-list">
                 <li class="process-step glass-panel"><span class="meta" aria-hidden="true">01 / <svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/><path d="m7 9 5-3 5 3"/></svg></span><h3>Diseñamos la partida</h3><p>Partimos del tipo de evento, las reglas, la versión de Minecraft y lo que quieres que vivan los jugadores.</p></li>
@@ -567,25 +598,26 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                 <li class="process-step glass-panel"><span class="meta" aria-hidden="true">03 / <svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg></span><h3>Probamos las mecánicas</h3><p>Revisamos las interacciones y los estados de la partida en situaciones de juego, ajustando lo necesario.</p></li>
                 <li class="process-step glass-panel"><span class="meta" aria-hidden="true">04 / <svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7Zm16 0h2v7h-4v-7Zm0 7v3h-7"/></svg></span><h3>Coordinamos el evento</h3><p>Preparamos la entrega, la comunicación entre equipos y el soporte incluido para el día de apertura.</p></li>
             </ol>
-            
+
         </section>
 
 <section class="chapter wrap reveal" id="estudio" aria-labelledby="titulo-estudio">
-            <span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/><path d="m7 9 5-3 5 3"/></svg>04 / EL ESTUDIO</span>
+
             <div class="section-head"><h2 id="titulo-estudio">Creamos nuestros eventos.<br><em>También construimos contigo.</em></h2></div>
-            <div class="studio-layout"><div><p class="studio-copy">CloudCore es un estudio independiente que diseña y produce sus propios eventos de Minecraft. También colaboramos con otros estudios en programación, configuración de servidores, mecánicas y soporte técnico. Nos interesa construir experiencias con reglas claras y una identidad propia.</p><div class="studio-mark"><img src="/static/images/cloudcore-mark.png" width="1536" height="1024" loading="lazy" alt="Símbolo de CloudCore: nube y cubo de hielo"><span class="meta">CloudCore<br>Eventos propios y colaboraciones</span></div></div><dl class="facts"><div><dt>Equipo</dt><dd>Icelay / Programación y diseño<br>Mqwtzz / Operaciones y comunicación</dd></div><div><dt>Experiencia en Minecraft</dt><dd>Permadeath, SMP, survival y eventos de retos inspirados en formatos como Dedsafíos.</dd></div></dl></div>
-        
+            <div class="studio-layout"><div><p class="studio-copy">CloudCore es un estudio independiente que diseña y produce sus propios eventos de Minecraft. También colaboramos con otros estudios en programación, configuración de servidores, mecánicas y soporte técnico. Nos interesa construir experiencias con reglas claras y una identidad propia.</p><div class="studio-mark"><img src="./static/images/cloudcore-mark.png" width="1536" height="1024" loading="lazy" alt="Símbolo de CloudCore: nube y cubo de hielo"><span class="meta">CloudCore<br>Eventos propios y colaboraciones</span></div></div><dl class="facts"><div><dt>Equipo</dt><dd>Icelay / Programación y diseño<br>Mqwtzz / Operaciones y comunicación</dd></div><div><dt>Experiencia en Minecraft</dt><dd>Permadeath, SMP, survival y eventos de retos inspirados en formatos como Dedsafíos.</dd></div></dl></div>
+
             <div class="studio-expertise"><div><span class="eyebrow">NUESTRO TERRENO DE JUEGO</span><div class="format-tags"><span>Permadeath</span><span>SMP</span><span>Survival</span><span>Retos y eventos</span></div></div><p>Ambos owners dominan los comandos y las herramientas de moderación de Minecraft, manejan plugins y cuentan con un nivel avanzado de construcción. Icelay aporta el desarrollo de software; Mqwtzz, la organización administrativa y operativa de los eventos.</p></div>
-            <div class="own-events"><div><span class="eyebrow">CREADO POR CLOUDCORE</span><h3>También jugamos<br>con nuestras propias ideas.</h3><p>Desarrollamos eventos propios. Si quieres conocer nuestras propuestas, participar o explorar una colaboración, el punto de encuentro es nuestro Discord.</p></div><a class="action" href="https://discord.gg/vZCk9dtVU" target="_blank" rel="noopener noreferrer">Entrar al Discord del estudio <span aria-hidden="true">↗</span></a></div>
+            <div class="own-events"><div><h3>También jugamos<br>con nuestras propias ideas.</h3><p>Desarrollamos eventos propios. Si quieres conocer nuestras propuestas, participar o explorar una colaboración, el punto de encuentro es nuestro Discord.</p></div><a class="action" href="https://discord.gg/vZCk9dtVU" target="_blank" rel="noopener noreferrer">Entrar al Discord del estudio <span aria-hidden="true">↗</span></a></div>
 </section>
         <section class="chapter wrap team-section reveal" id="equipo" aria-labelledby="titulo-equipo">
             <div class="section-head">
-                <div><span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h6v6H4zm10 2h6v6h-6zM2 21v-7h10v7m1-5h9v5"/></svg>05 / EQUIPO</span><h2 id="titulo-equipo">Las personas<br><em>detrás de CloudCore.</em></h2></div>
+                <div><h2 id="titulo-equipo">Las personas<br><em>detrás de CloudCore.</em></h2></div>
                 <p>Icelay desarrolla los plugins y diseña las experiencias de juego. Mqwtzz coordina la operación, la administración y la comunicación. Ambos aportan construcción avanzada, comandos y moderación al trabajo del estudio.</p>
             </div>
             <div class="team-grid">
                 <article class="team-card team-card-primary" aria-labelledby="owner-icelay">
-                    <div class="team-person-scene" id="team-icelay-view" role="group" aria-describedby="team-controls-hint" aria-label="Skin de Icelay con su capa de OptiFine" data-skin-owner="Icelay" data-skin="/static/images/team/icelay-skin.png" data-cape="/static/images/team/icelay-optifine-cape.png" data-model="slim" style="--skin-texture: url('/static/images/team/icelay-skin.png')">
+                    <div class="team-person-heading"><div><span class="team-role">Programación y diseño</span><h3 id="owner-icelay">Icelay</h3></div><span class="team-person-handle">MC / iCelaay</span></div>
+                    <div class="team-person-scene" id="team-icelay-view" role="group" aria-describedby="team-controls-hint" aria-label="Skin de Icelay con su capa de OptiFine" data-skin-owner="Icelay" data-skin="./static/images/team/icelay-skin.png" data-cape="./static/images/team/icelay-optifine-cape.png" data-model="slim" style="--skin-texture: url('./static/images/team/icelay-skin.png')">
                         <span class="team-scene-label" aria-hidden="true">01 / OWNER PRINCIPAL</span>
                         <span class="team-scene-cape" aria-hidden="true">CAPA / OPTIFINE</span>
                         <div class="skin-stage" aria-hidden="true"><div class="skin-float"><div class="skin-turn" hidden></div></div></div>
@@ -593,13 +625,14 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                     </div>
                     <div class="team-actions team-view-controls"><button class="team-turn-button" type="button" aria-controls="team-icelay-view" aria-pressed="false" disabled>Ver capa</button><a class="team-profile-link" href="https://es.namemc.com/profile/iCelaay.1" target="_blank" rel="noopener noreferrer">Perfil de NameMC</a></div>
                     <div class="team-card-content">
-                        <div class="team-person-heading"><div><span class="team-role">Owner principal · Programación y diseño</span><h3 id="owner-icelay">Icelay</h3></div><span class="team-person-handle">MC / iCelaay</span></div><p class="team-bio">Dirige la programación y el diseño de CloudCore. Desarrolla plugins completos a medida y diseña recorridos de juego, dungeons y mecánicas para eventos.</p><dl class="team-expertise"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Plugins y mecánicas</dt><dd>Funciones personalizadas y sistemas completos para distintos tipos de evento.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/></svg>Gameplay y construcción</dt><dd>Construcción avanzada de pistas, recorridos, dungeons y escenarios pensados para jugar.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Comandos y moderación</dt><dd>Dominio experto de comandos, control de partidas y herramientas de moderación.</dd></div></dl>
-                        
+                        <p class="team-bio">Plugins completos, dungeons y recorridos, con construcción avanzada y dominio de comandos.</p><details class="team-details"><summary><span class="when-closed">Ver experiencia</span><span class="when-open">Ocultar experiencia</span><svg class="team-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="team-details-panel"><dl class="team-expertise"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Plugins y mecánicas</dt><dd>Funciones personalizadas y sistemas completos para distintos tipos de evento.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/></svg>Gameplay y construcción</dt><dd>Construcción avanzada de pistas, recorridos, dungeons y escenarios pensados para jugar.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Comandos y moderación</dt><dd>Dominio experto de comandos, control de partidas y herramientas de moderación.</dd></div></dl></div></details>
+
                         <p class="team-load-status" role="status" aria-live="polite"></p>
                     </div>
                 </article>
                 <article class="team-card team-card-secondary" aria-labelledby="owner-mqwtzz">
-                    <div class="team-person-scene" id="team-mqwtzz-view" role="group" aria-describedby="team-controls-hint" aria-label="Skin de Mqwtzz con su capa de OptiFine" data-skin-owner="Mqwtzz" data-skin="/static/images/team/mqwtzz-skin.png" data-cape="/static/images/team/mqwtzz-optifine-cape.png" data-model="slim" style="--skin-texture: url('/static/images/team/mqwtzz-skin.png')">
+                    <div class="team-person-heading"><div><span class="team-role">Operaciones y comunicación</span><h3 id="owner-mqwtzz">Mqwtzz</h3></div><span class="team-person-handle">MC / Mqwtzz</span></div>
+                    <div class="team-person-scene" id="team-mqwtzz-view" role="group" aria-describedby="team-controls-hint" aria-label="Skin de Mqwtzz con su capa de OptiFine" data-skin-owner="Mqwtzz" data-skin="./static/images/team/mqwtzz-skin.png" data-cape="./static/images/team/mqwtzz-optifine-cape.png" data-model="slim" style="--skin-texture: url('./static/images/team/mqwtzz-skin.png')">
                         <span class="team-scene-label" aria-hidden="true">02 / OWNER</span>
                         <span class="team-scene-cape" aria-hidden="true">CAPA / OPTIFINE</span>
                         <div class="skin-stage" aria-hidden="true"><div class="skin-float"><div class="skin-turn" hidden></div></div></div>
@@ -607,8 +640,8 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
                     </div>
                     <div class="team-actions team-view-controls"><button class="team-turn-button" type="button" aria-controls="team-mqwtzz-view" aria-pressed="false" disabled>Ver capa</button><a class="team-profile-link" href="https://es.namemc.com/profile/mqwtzz.1" target="_blank" rel="noopener noreferrer">Perfil de NameMC</a></div>
                     <div class="team-card-content">
-                        <div class="team-person-heading"><div><span class="team-role">Owner · Operaciones y comunicación</span><h3 id="owner-mqwtzz">Mqwtzz</h3></div><span class="team-person-handle">MC / Mqwtzz</span></div><p class="team-bio">Coordina la logística, la administración y la comunicación de CloudCore. Une su experiencia dentro de Minecraft con la organización necesaria para preparar cada evento.</p><dl class="team-expertise"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Comandos y moderación</dt><dd>Amplia experiencia en comandos, gestión de jugadores y control de partidas.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/></svg>Plugins y construcción</dt><dd>Configuración y uso de plugins, junto con construcción avanzada de escenarios.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h3m-3 3h6"/></svg>Gestión de eventos</dt><dd>Procesos administrativos, coordinación del equipo y comunicación con colaboradores.</dd></div></dl>
-                        
+                        <p class="team-bio">Comandos, plugins y construcción avanzada, con foco en la logística y administración del estudio.</p><details class="team-details"><summary><span class="when-closed">Ver experiencia</span><span class="when-open">Ocultar experiencia</span><svg class="team-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="team-details-panel"><dl class="team-expertise"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Comandos y moderación</dt><dd>Amplia experiencia en comandos, gestión de jugadores y control de partidas.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/></svg>Plugins y construcción</dt><dd>Configuración y uso de plugins, junto con construcción avanzada de escenarios.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h3m-3 3h6"/></svg>Gestión de eventos</dt><dd>Procesos administrativos, coordinación del equipo y comunicación con colaboradores.</dd></div></dl></div></details>
+
                         <p class="team-load-status" role="status" aria-live="polite"></p>
                     </div>
                 </article>
@@ -618,48 +651,48 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         </section>
 
         <section class="chapter wrap reveal" id="proyectos" aria-labelledby="titulo-proyectos">
-            <span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 15l5-5 6 6 3-3 4 4"/><path d="M16 8h1"/></svg>06 / ARCHIVO VISUAL</span>
+
             <div class="section-head"><h2 id="titulo-proyectos">Archivo visual.<br><em>Dentro de Minecraft.</em></h2><p>Una selección de ambientes y escenarios compartidos por CloudCore. Abre cada captura para explorar sus detalles en su color original.</p></div>
             <div class="gallery">
-                <a class="gallery-item gallery-link reveal" href="/static/images/galeria-vitrales.png" data-title="Galería de vitrales" aria-label="Ampliar Galería de vitrales"><figure>
-                    <div class="gallery-image"><img src="/static/images/galeria-vitrales.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Gran salón de piedra clara con bóvedas altas, lámparas y vitrales de colores"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/galeria-vitrales.png" data-title="Galería de vitrales" aria-label="Ampliar Galería de vitrales"><figure>
+                    <div class="gallery-image"><img src="./static/images/galeria-vitrales.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Gran salón de piedra clara con bóvedas altas, lámparas y vitrales de colores"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">01 / INTERIOR</span><h3>Galería de vitrales</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
-                <a class="gallery-item gallery-link reveal" href="/static/images/sala-prismarina.png" data-title="Bajo la cúpula" aria-label="Ampliar Bajo la cúpula"><figure>
-                    <div class="gallery-image"><img src="/static/images/sala-prismarina.png" width="1366" height="769" loading="lazy" decoding="async" alt="Vista hacia una cúpula luminosa con pilares de prismarina y un haz de luz cian"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/sala-prismarina.png" data-title="Bajo la cúpula" aria-label="Ampliar Bajo la cúpula"><figure>
+                    <div class="gallery-image"><img src="./static/images/sala-prismarina.png" width="1366" height="769" loading="lazy" decoding="async" alt="Vista hacia una cúpula luminosa con pilares de prismarina y un haz de luz cian"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">02 / PERSPECTIVA</span><h3>Bajo la cúpula</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
-                <a class="gallery-item gallery-link reveal" href="/static/images/escena-personajes.png" data-title="Escena en el End" aria-label="Ampliar Escena en el End"><figure>
-                    <div class="gallery-image"><img src="/static/images/escena-personajes.png" width="1149" height="641" loading="lazy" decoding="async" alt="Personajes de Minecraft en una estancia de bloques púrpura y piedra del End"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/escena-personajes.png" data-title="Escena en el End" aria-label="Ampliar Escena en el End"><figure>
+                    <div class="gallery-image"><img src="./static/images/escena-personajes.png" width="1149" height="641" loading="lazy" decoding="async" alt="Personajes de Minecraft en una estancia de bloques púrpura y piedra del End"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">03 / ESCENA</span><h3>Escena en el End</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
-                <a class="gallery-item gallery-link reveal" href="/static/images/fortaleza-exterior.png" data-title="Fortaleza nocturna" aria-label="Ampliar Fortaleza nocturna"><figure>
-                    <div class="gallery-image"><img src="/static/images/fortaleza-exterior.png" width="1919" height="1079" loading="lazy" decoding="async" alt="Fortaleza oscura vista desde el exterior, con torres y una iluminación cálida bajo el cielo nocturno"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/fortaleza-exterior.png" data-title="Fortaleza nocturna" aria-label="Ampliar Fortaleza nocturna"><figure>
+                    <div class="gallery-image"><img src="./static/images/fortaleza-exterior.png" width="1919" height="1079" loading="lazy" decoding="async" alt="Fortaleza oscura vista desde el exterior, con torres y una iluminación cálida bajo el cielo nocturno"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">04 / EXTERIOR</span><h3>Fortaleza nocturna</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
-                <a class="gallery-item gallery-link reveal" href="/static/images/caverna-cian.png" data-title="Caverna de luz" aria-label="Ampliar Caverna de luz"><figure>
-                    <div class="gallery-image"><img src="/static/images/caverna-cian.png" width="1366" height="768" loading="lazy" decoding="async" alt="Amplia caverna con luces cian, estalactitas y un recorrido central iluminado"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/caverna-cian.png" data-title="Caverna de luz" aria-label="Ampliar Caverna de luz"><figure>
+                    <div class="gallery-image"><img src="./static/images/caverna-cian.png" width="1366" height="768" loading="lazy" decoding="async" alt="Amplia caverna con luces cian, estalactitas y un recorrido central iluminado"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">05 / ATMÓSFERA</span><h3>Caverna de luz</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
-                <a class="gallery-item gallery-link reveal" href="/static/images/arena-interior.png" data-title="Arena circular" aria-label="Ampliar Arena circular"><figure>
-                    <div class="gallery-image"><img src="/static/images/arena-interior.png" width="1919" height="1079" loading="lazy" decoding="async" alt="Arena circular de Minecraft bajo una gran cubierta con franjas oscuras y rojas"></div>
+                <a class="gallery-item gallery-link reveal" href="./static/images/arena-interior.png" data-title="Arena circular" aria-label="Ampliar Arena circular"><figure>
+                    <div class="gallery-image"><img src="./static/images/arena-interior.png" width="1919" height="1079" loading="lazy" decoding="async" alt="Arena circular de Minecraft bajo una gran cubierta con franjas oscuras y rojas"></div>
                     <figcaption class="gallery-caption"><div><span class="image-meta">06 / ESPACIO</span><h3>Arena circular</h3></div><span class="gallery-open-label" aria-hidden="true">Ampliar</span></figcaption>
                 </figure></a>
             </div>
         </section>
         <section class="chapter wrap reveal" id="preguntas" aria-labelledby="titulo-preguntas">
-            <span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h7"/></svg>07 / PREGUNTAS FRECUENTES</span>
+
             <div class="faq-layout"><div class="faq-intro"><h2 id="titulo-preguntas">Antes de entrar<br><em>al servidor.</em></h2><p>Alcance, compatibilidad y coordinación: lo que conviene aclarar antes de encargar el desarrollo.</p></div><div class="faq-list">
-                <details><summary><span class="question">¿Necesito contratar todos los servicios?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>Cuéntanos qué parte necesita apoyo: un plugin, la configuración del servidor, una mecánica o el soporte del evento. La consulta puede centrarse en ese trabajo.</p></div></details>
-<details><summary><span class="question">¿Pueden trabajar sobre un servidor existente?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>Comparte la versión de Minecraft, la plataforma y los plugins instalados. Esa información permite revisar compatibilidad y concretar la intervención.</p></div></details>
-<details><summary><span class="question">¿Qué información necesito para consultar?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>El formato del evento, sus reglas principales, la fecha prevista y el apoyo que buscas. Si ya tienes documentación o una configuración, puedes compartirla también.</p></div></details>
-<details><summary><span class="question">¿Cuánto cuesta y cuánto tarda?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>Depende de las funciones, las integraciones y la cobertura que necesites. Comparte tu idea y tu fecha objetivo en Discord para revisar el trabajo antes de acordar un presupuesto.</p></div></details>
-<details><summary><span class="question">¿Cómo se organiza el soporte del evento?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>La consulta permite concretar el horario, las tareas y el canal de coordinación. Así queda claro qué apoyo necesita la organización durante la partida.</p></div></details>
-<details><summary><span class="question">¿Qué pasa si cambian las reglas?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-answer"><p>Indica qué cambia y cuándo lo necesitas. Las nuevas reglas pueden afectar a las mecánicas, las pruebas y el calendario; revisamos esos puntos antes de incorporarlas.</p></div></details>
+                <details><summary><span class="question">¿Necesito contratar todos los servicios?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>Cuéntanos qué parte necesita apoyo: un plugin, la configuración del servidor, una mecánica o el soporte del evento. La consulta puede centrarse en ese trabajo.</p></div></div></details>
+<details><summary><span class="question">¿Pueden trabajar sobre un servidor existente?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>Comparte la versión de Minecraft, la plataforma y los plugins instalados. Esa información permite revisar compatibilidad y concretar la intervención.</p></div></div></details>
+<details><summary><span class="question">¿Qué información necesito para consultar?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>El formato del evento, sus reglas principales, la fecha prevista y el apoyo que buscas. Si ya tienes documentación o una configuración, puedes compartirla también.</p></div></div></details>
+<details><summary><span class="question">¿Cuánto cuesta y cuánto tarda?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>Depende de las funciones, las integraciones y la cobertura que necesites. Comparte tu idea y tu fecha objetivo en Discord para revisar el trabajo antes de acordar un presupuesto.</p></div></div></details>
+<details><summary><span class="question">¿Cómo se organiza el soporte del evento?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>La consulta permite concretar el horario, las tareas y el canal de coordinación. Así queda claro qué apoyo necesita la organización durante la partida.</p></div></div></details>
+<details><summary><span class="question">¿Qué pasa si cambian las reglas?</span><span class="faq-state" aria-hidden="true"><span class="when-closed">ABRIR</span><span class="when-open">CERRAR</span></span></summary><div class="faq-panel"><div class="faq-answer"><p>Indica qué cambia y cuándo lo necesitas. Las nuevas reglas pueden afectar a las mecánicas, las pruebas y el calendario; revisamos esos puntos antes de incorporarlas.</p></div></div></details>
             </div></div>
         </section>
         <section class="chapter wrap reveal" id="contacto" aria-labelledby="titulo-contacto">
-            <span class="section-index"><svg class="content-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h7"/></svg>08 / CONTACTO DIRECTO</span>
+
             <div class="contact-layout"><div><h2 id="titulo-contacto">Cuéntanos<br><em>qué quieres crear.</em></h2><p class="contact-copy">Cuéntanos tu idea, el formato de juego y la fecha que tienes en mente. También puedes conocer nuestros eventos propios, proponer una colaboración o hablar directamente con el equipo en Discord.</p></div>
                 <div class="contact-channels"><div class="contact-primary"><a class="action" href="https://discord.gg/vZCk9dtVU" target="_blank" rel="noopener noreferrer">Hablemos en Discord</a><p>Servidor del estudio / CloudCore</p></div><a class="owner-link" href="https://discord.com/users/823903743342542889" target="_blank" rel="noopener noreferrer"><span>Mqwtzz <small>Operaciones y comunicación</small></span><span class="owner-cta">Discord ↗</span></a><a class="owner-link" href="https://discord.com/users/1286861972205207584" target="_blank" rel="noopener noreferrer"><span>Icelay <small>Programación y diseño</small></span><span class="owner-cta">Discord ↗</span></a></div>
             </div>
@@ -673,7 +706,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         <img class="viewer-image" id="viewer-image" alt="">
         <div class="viewer-bottom"><h2 id="viewer-title">Archivo visual</h2><div class="viewer-controls"><button class="viewer-button" id="viewer-prev" type="button" aria-label="Imagen anterior">Anterior</button><button class="viewer-button" id="viewer-next" type="button" aria-label="Imagen siguiente">Siguiente</button></div></div>
     </dialog>
-    <script>
+<script>
 (() => {
     'use strict';
 
@@ -776,44 +809,191 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
         setOpen(false);
     }
 
+    // All disclosures share the same timing, interruption handling and responsive sizing.
+    function createDisclosure({control, panel, content, initiallyOpen, isRendered, setRendered, render, onSettled = () => {}}) {
+        let expanded = initiallyOpen;
+        let animation = null;
+        let resizeFrame = 0;
+        let contentWidth = 0;
+        let contentHeight = 0;
+
+        function renderState() {
+            control.setAttribute('aria-expanded', String(expanded));
+            panel.inert = !expanded;
+            panel.setAttribute('aria-hidden', String(!expanded));
+            render(expanded);
+        }
+
+        function cancelAnimation() {
+            if (!animation) return;
+            const previous = animation;
+            animation = null;
+            previous.onfinish = null;
+            previous.cancel();
+        }
+
+        function finish() {
+            const previous = animation;
+            animation = null;
+            if (resizeFrame) cancelAnimationFrame(resizeFrame);
+            resizeFrame = 0;
+            if (previous) previous.onfinish = null;
+            setRendered(expanded);
+            panel.style.removeProperty('height');
+            panel.style.removeProperty('opacity');
+            previous?.cancel();
+            renderState();
+            onSettled();
+        }
+
+        function animateTo(next) {
+            const rendered = isRendered();
+            const startHeight = rendered ? panel.getBoundingClientRect().height : 0;
+            const startOpacity = rendered ? Number.parseFloat(getComputedStyle(panel).opacity) : 0;
+            // Read the painted frame before cancelling, so reversals never jump to an endpoint.
+            panel.style.height = startHeight + 'px';
+            panel.style.opacity = Number.isFinite(startOpacity) ? String(startOpacity) : '1';
+            cancelAnimation();
+            expanded = next;
+            renderState();
+            if (reducedMotion.matches || document.hidden || typeof panel.animate !== 'function') {
+                finish();
+                return;
+            }
+            setRendered(true);
+            const bounds = content.getBoundingClientRect();
+            contentWidth = bounds.width;
+            contentHeight = bounds.height;
+            const endHeight = expanded ? contentHeight : 0;
+            if (Math.abs(endHeight - startHeight) < .5) { finish(); return; }
+            const distance = Math.min(1, Math.abs(endHeight - startHeight) / Math.max(contentHeight, 1));
+            try {
+                const current = panel.animate([
+                    {height: startHeight + 'px', opacity: Number.isFinite(startOpacity) ? startOpacity : 1},
+                    {height: endHeight + 'px', opacity: expanded ? 1 : 0}
+                ], {duration: Math.max(120, Math.round(320 * distance)), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both'});
+                animation = current;
+                current.onfinish = () => { if (animation === current) finish(); };
+            } catch {
+                finish();
+            }
+        }
+
+        function scheduleRetarget() {
+            if (!animation || resizeFrame) return;
+            resizeFrame = requestAnimationFrame(() => {
+                resizeFrame = 0;
+                if (animation) animateTo(expanded);
+            });
+        }
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches && animation) finish();
+        });
+        addEventListener('resize', scheduleRetarget, {passive: true});
+        if ('ResizeObserver' in window) {
+            // Observe only intrinsic content, never the changing height of the outer panel.
+            const observer = new ResizeObserver(entries => {
+                const bounds = entries[0]?.contentRect;
+                if (!bounds) return;
+                const changed = Math.abs(bounds.width - contentWidth) > .5 ||
+                    Math.abs(bounds.height - contentHeight) > .5;
+                contentWidth = bounds.width;
+                contentHeight = bounds.height;
+                if (changed) scheduleRetarget();
+            });
+            observer.observe(content);
+        }
+        document.fonts?.ready.then(scheduleRetarget);
+        document.fonts?.addEventListener('loadingdone', scheduleRetarget);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && animation) finish();
+        });
+        setRendered(expanded);
+        renderState();
+        return {
+            get open() { return expanded; },
+            get animating() { return Boolean(animation); },
+            setOpen(next) { if (next !== expanded) animateTo(next); },
+            syncNative(next) {
+                if (!animation && next !== expanded) { expanded = next; renderState(); }
+            }
+        };
+    }
+
     function setupServices() {
         const entries = [...document.querySelectorAll('.service-toggle')].map(button => ({
             button,
             panel: byId(button.getAttribute('aria-controls')),
             row: button.closest('.service-row')
         }));
-        if (!entries.length || entries.some(entry => !entry.panel || !entry.row)) return;
-        function setOpen(entry, open) {
-            entry.button.setAttribute('aria-expanded', String(open));
-            entry.row.classList.toggle('is-open', open);
-            entry.panel.inert = !open;
-            entry.panel.setAttribute('aria-hidden', String(!open));
-            const indicator = entry.button.querySelector('.service-indicator');
-            if (indicator) indicator.textContent = open ? '^' : '+';
-        }
+        if (!entries.length || entries.some(entry => !entry.panel || !entry.row || !entry.panel.querySelector('.service-panel-inner'))) return;
         let foundOpen = false;
-        let settleTimer;
+        let selected = null;
+        let changing = false;
+
+        function keepControlVisible() {
+            if (changing || !selected || entries.some(entry => entry.controller?.animating)) return;
+            const button = selected.button;
+            selected = null;
+            if (document.activeElement !== button) return;
+            const rect = button.getBoundingClientRect();
+            if (rect.top < 16 || rect.bottom > innerHeight - 16) {
+                button.scrollIntoView({block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth'});
+            }
+        }
         entries.forEach(entry => {
             const open = !foundOpen && entry.button.getAttribute('aria-expanded') === 'true';
             foundOpen = foundOpen || open;
-            setOpen(entry, open);
+            const indicator = entry.button.querySelector('.service-indicator');
+            entry.controller = createDisclosure({
+                control: entry.button, panel: entry.panel,
+                content: entry.panel.querySelector('.service-panel-inner'),
+                initiallyOpen: open,
+                isRendered: () => !entry.panel.hidden,
+                setRendered: value => { entry.panel.hidden = !value; },
+                render: value => {
+                    entry.row.classList.toggle('is-open', value);
+                    if (indicator) indicator.textContent = value ? '^' : '+';
+                },
+                onSettled: keepControlVisible
+            });
             entry.button.addEventListener('click', () => {
-                const opening = entry.button.getAttribute('aria-expanded') !== 'true';
-                entries.forEach(other => setOpen(other, other === entry && opening));
-                clearTimeout(settleTimer);
-                // Al cerrar una fila anterior, el encabezado elegido puede salir de pantalla.
-                settleTimer = setTimeout(() => {
-                    if (document.activeElement !== entry.button) return;
-                    const rect = entry.button.getBoundingClientRect();
-                    if (rect.top < 16 || rect.bottom > innerHeight - 16) {
-                        entry.button.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth'});
-                    }
-                }, reducedMotion.matches ? 0 : 380);
+                const opening = !entry.controller.open;
+                selected = entry;
+                changing = true;
+                entries.forEach(other => other.controller.setOpen(other === entry && opening));
+                changing = false;
+                keepControlVisible();
             });
         });
-        // Se activa el estilo colapsable solo después de enlazar los controles.
+        // Never pull the viewport back after the visitor starts scrolling or navigating.
+        ['wheel', 'touchstart', 'keydown'].forEach(type => addEventListener(type, () => { selected = null; }, {passive: true}));
         document.documentElement.classList.add('js');
     }
+
+    function setupNativeDetails() {
+        document.querySelectorAll('.team-details, .faq-list details').forEach(details => {
+            const summary = details.querySelector('summary');
+            const panel = details.querySelector('.team-details-panel, .faq-panel');
+            const content = panel?.firstElementChild;
+            // Unsupported browsers retain the native disclosure, including keyboard support.
+            if (!summary || !panel || !content || typeof panel.animate !== 'function') return;
+            const controller = createDisclosure({
+                control: summary, panel, content, initiallyOpen: details.open,
+                isRendered: () => details.open,
+                setRendered: value => { details.open = value; },
+                render: value => { details.classList.toggle('is-expanded', value); }
+            });
+            summary.addEventListener('click', event => {
+                if (event.defaultPrevented || event.button > 0) return;
+                event.preventDefault();
+                controller.setOpen(!controller.open);
+            });
+            details.addEventListener('toggle', () => controller.syncNative(details.open));
+            details.classList.add('details-ready');
+        });
+    }
+
 
     function setupGallery() {
         const links = [...document.querySelectorAll('.gallery-link')];
@@ -884,6 +1064,7 @@ noscript p { padding:16px; margin-bottom:20px; border:1px solid var(--line); }
     setupNavigation();
     setupMobileMenu();
     setupServices();
+    setupNativeDetails();
     setupGallery();
     const status = byId('interface-status');
     if (status) status.textContent = 'Estudio independiente';
